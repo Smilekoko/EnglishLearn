@@ -9,6 +9,7 @@ import Consonants from './pages/Consonants.tsx'
 import Vocabulary from './pages/Vocabulary.tsx'
 import VocabularySeries from './pages/VocabularySeries.tsx'
 import Login from './pages/Login.tsx'
+import Settings from './pages/Settings.tsx'
 import AccountMenu from './components/AccountMenu.tsx'
 import NotFound from './pages/NotFound.tsx'
 import styles from './App.module.css'
@@ -63,6 +64,7 @@ function App() {
           <Route path="/vocabulary" element={<Vocabulary />} />
           <Route path="/vocabulary/:seriesId" element={<VocabularySeries />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

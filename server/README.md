@@ -87,6 +87,24 @@ JAVA_HOME=/path/to/jdk-21 ./gradlew bootRun
 | GET | `/api/admin/users` | 用户列表，支持 `?q=` 搜索昵称、`?page=&size=` 分页（**需要管理员**） |
 | PATCH | `/api/admin/users/{id}` | 封禁 / 解封，请求体 `{"status":"BANNED"}` 或 `{"status":"ACTIVE"}`（**需要管理员**） |
 
+### 用户设置（AI 凭据）
+
+用户自己的 DeepSeek API Key，**只有本人能读写自己的记录**（需要登录）：
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | `/api/settings/ai` | 返回 `{provider, configured, keyHint, baseUrl, updatedAt}`，**不含明文 Key** |
+| PUT | `/api/settings/ai` | 保存 / 替换，请求体 `{"apiKey":"sk-...","baseUrl":"可选"}` |
+| DELETE | `/api/settings/ai` | 删除已保存的 Key |
+
+存储与安全：
+
+- 表 `user_ai_credentials`，`(user_id, provider)` 唯一；只存密文 `encrypted_key` 与末 4 位 `key_hint`。
+- 加密算法 AES-256-GCM（12 字节随机 IV + 128 位 tag），库里是 `Base64(iv ‖ 密文 ‖ tag)`。
+- 主密钥来自 `app.ai.secret` / 环境变量 `AI_SECRET_KEY`：支持 Base64（32 字节）、十六进制或任意字符串（取 SHA-256）。未配置时退回**本次启动随机密钥**并打警告——重启后旧密文解不开，只适合临时调试。
+- 明文 Key 只在服务端内部由 `AiSettingsService.plainKey(userId)` 解密，供后续 AI 功能调用供应商，不经过任何接口。
+- 换主密钥等于让所有已存 Key 失效，需要用户重新填写。
+
 登录走 B 站网页版扫码接口（非官方 OpenAPI，B 站改版可能失效）：后端调 `generate` 拿 `qrcode_key`，前端轮询 `poll`，成功后用同一份 cookie 调 `nav` 取 `mid / uname / face`，再建立本系统会话。每个二维码用独立的 HttpClient 与 CookieManager，避免不同用户串号。
 
 会话是服务端 `auth_sessions` 表 + HttpOnly Cookie（`EL_SESSION`，SameSite=Lax），Cookie 里只放随机 token，库里只存它的 SHA-256。**不保存 B 站密码与 SESSDATA**。
@@ -98,6 +116,7 @@ JAVA_HOME=/path/to/jdk-21 ./gradlew bootRun
 | `ADMIN_MIDS` | 空 | B 站 mid，逗号分隔；为空时没人能进后台 |
 | `AUTH_SESSION_DAYS` | 30 | 会话有效期（天） |
 | `AUTH_COOKIE_SECURE` | false | 线上 https 时设为 true |
+| `AI_SECRET_KEY` | 空 | 加密用户 API Key 的主密钥（Base64 32 字节）；不配则每次启动随机生成，重启后旧数据无法解密 |
 
 本地开发设置管理员（改完要**重启后端**才生效）：
 

@@ -95,6 +95,7 @@ webReact/
         ├── Vowels.tsx      # 元音：卡片 + 播放按钮，数据来自 /api/vowels
         ├── Consonants.tsx  # 辅音：按六类分组展示，数据来自 /api/consonants（暂无音频）
         ├── Login.tsx       # B 站扫码登录（二维码 + 轮询状态）
+        ├── Settings.tsx    # 用户设置：配置 DeepSeek API Key（只显示末 4 位）
         ├── NotFound.tsx    # 404
         └── Page.module.css # 各页面共用样式
 ```
@@ -105,6 +106,7 @@ webReact/
 |------|------|
 | `/#/` | 首页 |
 | `/#/login` | B 站扫码登录（已登录时显示当前账号） |
+| `/#/settings` | 用户设置：配置 DeepSeek API Key（需登录，未登录会跳到登录页并回跳） |
 | `/#/grammar` | 语法（词法 / 句法两个入口） |
 | `/#/grammar/word` | 词法 · 13 个条目（全部已上线） |
 | `/#/grammar/:category/:topic` | 语法详情，`category` 为 `word` / `syntax`，`topic` 为 `noun`、`tenses`、`sentence`、`relative-clauses`、`adverbial-clauses`、`noun-clauses`、`subjunctive`、`inversion`、`cleft`、`ellipsis`、`reported-speech`、`questions-negation` 等 |
@@ -133,7 +135,8 @@ webReact/
 - **元音**：`GET /api/vowels` 返回音标、单元音/双元音分类、音频文件名、主例词、发音要点与补充例词
 - **辅音**：`GET /api/consonants` 返回音标、六类分组（爆破音/摩擦音/破擦音/鼻音/边音/半元音）、主例词、发音要点与补充例词；音频字段暂为空，页面不显示播放按钮
 - **词汇**：系列列表来自 `/api/vocabulary/series`，系列详情来自 `/api/vocabulary/series/{id}`，词条按 `category` 分组渲染。四个「用法型」系列的 `related` 会指向对应语法页——不规则动词 → 时态/被动/非谓语/虚拟语气，短语动词 → 动词基础/介词，介词搭配 → 介词/动词基础/形容词；语法页底部的「相关词库」由 `/api/vocabulary/related?topic=xxx` 反查得到
-- 都走 `src/api/client.ts` 的 `apiGet`，统一处理 baseURL、非 2xx 和网络错误；页面都有加载中 / 失败重试 / 空数据三种状态
+- **用户设置**：`/#/settings` 读写 `/api/settings/ai`。后端只返回「是否已配置 + 末 4 位 + 更新时间」，明文 Key 不下发；未登录会跳 `/#/login`，登录成功后回跳设置页
+- 都走 `src/api/client.ts` 的 `apiGet` / `apiPut` 等封装，统一处理 baseURL、非 2xx 和网络错误，并带上会话 Cookie；页面都有加载中 / 失败重试 / 空数据三种状态
 - 首页和音标页只额外取「条目数 / 元音数 / 辅音数」做展示，接口挂了会退化成不带数字的文案，不挡住入口
 
 ## 约定

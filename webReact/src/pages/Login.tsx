@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { pollBiliQr, startBiliQr, type QrStart } from '../api/auth.ts'
 import { useAuth } from '../auth/context.ts'
 import styles from './Login.module.css'
@@ -18,6 +18,9 @@ const HINTS: Record<Phase, string> = {
 function Login() {
   const { user, loading, refresh, logout } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  // 被 Settings 之类的页面重定向过来时，登录成功后回到原页面
+  const from = (location.state as { from?: string } | null)?.from ?? '/'
   const [qr, setQr] = useState<QrStart | null>(null)
   const [phase, setPhase] = useState<Phase>('loading')
   const [error, setError] = useState<string | null>(null)
@@ -57,7 +60,7 @@ function Login() {
         if (controller.signal.aborted) return
         if (result.status === 'ok') {
           await refresh()
-          if (!controller.signal.aborted) navigate('/', { replace: true })
+          if (!controller.signal.aborted) navigate(from, { replace: true })
           return
         }
         if (result.status === 'expired' || result.status === 'failed') {
@@ -78,7 +81,7 @@ function Login() {
       controller.abort()
       if (timerRef.current) window.clearTimeout(timerRef.current)
     }
-  }, [qr, refresh, navigate])
+  }, [qr, refresh, navigate, from])
 
   return (
     <section className={styles.page}>

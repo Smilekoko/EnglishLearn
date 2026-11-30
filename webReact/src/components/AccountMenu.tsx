@@ -28,6 +28,9 @@ function AccountMenu() {
         </span>
       )}
       <span className={styles.name}>{user.nickname}</span>
+      <Link to="/settings" className={styles.settings}>
+        设置
+      </Link>
       <button
         type="button"
         className={styles.logout}

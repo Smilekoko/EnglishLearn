@@ -63,3 +63,14 @@
 .logout:hover {
   color: var(--accent);
 }
+
+.settings {
+  color: var(--muted);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+
+.settings:hover {
+  color: var(--accent);
+  text-decoration: none;
+}

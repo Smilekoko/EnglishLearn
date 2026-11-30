@@ -66,3 +66,16 @@ export function apiPatch<T>(path: string, body: unknown, signal?: AbortSignal): 
     body: JSON.stringify(body),
   })
 }
+
+export function apiPut<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
+  return request<T>(path, {
+    method: 'PUT',
+    signal,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+}
+
+export function apiDelete(path: string, signal?: AbortSignal): Promise<void> {
+  return request<void>(path, { method: 'DELETE', signal })
+}

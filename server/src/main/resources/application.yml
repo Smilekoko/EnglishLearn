@@ -38,3 +38,8 @@ app:
     session-days: ${AUTH_SESSION_DAYS:30}
     # 线上用 https 时设为 true，cookie 只在 https 下发送
     cookie-secure: ${AUTH_COOKIE_SECURE:false}
+
+  ai:
+    # 加密用户 API Key 的主密钥（Base64 32 字节 / 十六进制 / 任意字符串均可）。
+    # 不配置时会退回本次启动的随机密钥，重启后旧密文无法解密——只适合临时调试。
+    secret: ${AI_SECRET_KEY:}
