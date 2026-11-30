@@ -105,6 +105,21 @@ JAVA_HOME=/path/to/jdk-21 ./gradlew bootRun
 - 明文 Key 只在服务端内部由 `AiSettingsService.plainKey(userId)` 解密，供后续 AI 功能调用供应商，不经过任何接口。
 - 换主密钥等于让所有已存 Key 失效，需要用户重新填写。
 
+### AI 例句（语法详情页）
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| POST | `/api/ai/examples` | 按语法点生成新例句，请求体 `{"sectionId":"plural","count":3}`；**不落库** |
+| GET | `/api/examples?sectionId=plural` | 我保存的例句（只有本人可见） |
+| POST | `/api/examples` | 保存一句，请求体 `{"sectionId","en","zh","note"}` |
+| DELETE | `/api/examples/{id}` | 删除自己保存的例句 |
+
+生成流程：取当前用户解密后的 Key → 从 `grammar_sections` 读标题 / 讲解 / 要点 / 已有例句组装提示词 → 调 DeepSeek `chat/completions`（`deepseek-chat`，要求返回 JSON）→ 校验并去重（英文去重、长度截断）→ 返回最多 5 条。
+
+- 用户自定义的「接口地址」优先于默认的 `https://api.deepseek.com`。
+- 错误映射：401 → 「API Key 无效」、402 → 「余额不足」、429 → 「请求过于频繁」、其他非 200 → 502 并附上游 message。
+- 保存写在独立表 `user_examples`（`user_id + section_id + en` 唯一），**不动种子里的 `grammar_sections.examples`**，所以「我的例句」只对本人可见，重新灌种子也不会被覆盖。
+
 登录走 B 站网页版扫码接口（非官方 OpenAPI，B 站改版可能失效）：后端调 `generate` 拿 `qrcode_key`，前端轮询 `poll`，成功后用同一份 cookie 调 `nav` 取 `mid / uname / face`，再建立本系统会话。每个二维码用独立的 HttpClient 与 CookieManager，避免不同用户串号。
 
 会话是服务端 `auth_sessions` 表 + HttpOnly Cookie（`EL_SESSION`，SameSite=Lax），Cookie 里只放随机 token，库里只存它的 SHA-256。**不保存 B 站密码与 SESSDATA**。

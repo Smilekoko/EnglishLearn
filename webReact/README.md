@@ -78,12 +78,15 @@ webReact/
     │   ├── grammar.ts      # 语法接口：目录（/api/grammar/topics）与条目（/api/grammar）
     │   ├── vowels.ts       # 元音接口（/api/vowels）
     │   ├── consonants.ts   # 辅音接口（/api/consonants）
+│   ├── ai.ts           # AI 例句生成、我的例句增删查（/api/ai/examples、/api/examples）
+│   ├── settings.ts     # AI 设置（/api/settings/ai）
     │   └── vocabulary.ts   # 词库接口的类型与请求函数
     ├── auth/
     │   ├── context.ts      # AuthContext + useAuth
     │   └── AuthProvider.tsx # 启动时请求 /api/auth/me
     ├── components/
-    │   └── AccountMenu.tsx # 顶栏右侧：登录入口 / 头像 + 退出
+    │   ├── AccountMenu.tsx # 顶栏右侧：登录入口 / 头像 + 设置 + 退出
+    │   └── AiExamples.tsx  # 语法详情页的「AI 探索新例句」区块（生成 / 保存 / 删除）
     └── pages/
         ├── Home.tsx        # 首页（条目数、元音数来自接口）
         ├── Grammar.tsx     # 语法首页：词法 / 句法两个入口，目录来自接口
@@ -136,6 +139,7 @@ webReact/
 - **辅音**：`GET /api/consonants` 返回音标、六类分组（爆破音/摩擦音/破擦音/鼻音/边音/半元音）、主例词、发音要点与补充例词；音频字段暂为空，页面不显示播放按钮
 - **词汇**：系列列表来自 `/api/vocabulary/series`，系列详情来自 `/api/vocabulary/series/{id}`，词条按 `category` 分组渲染。四个「用法型」系列的 `related` 会指向对应语法页——不规则动词 → 时态/被动/非谓语/虚拟语气，短语动词 → 动词基础/介词，介词搭配 → 介词/动词基础/形容词；语法页底部的「相关词库」由 `/api/vocabulary/related?topic=xxx` 反查得到
 - **用户设置**：`/#/settings` 读写 `/api/settings/ai`。后端只返回「是否已配置 + 末 4 位 + 更新时间」，明文 Key 不下发；未登录会跳 `/#/login`，登录成功后回跳设置页
+- **AI 例句**：语法/词法详情页的「例句」下面有「AI 探索新例句」区块（`src/components/AiExamples.tsx`），调 `POST /api/ai/examples` 生成 3 条，用户逐条点「保存」才写入 `POST /api/examples`；「我的例句」列表来自 `GET /api/examples?sectionId=`，可删除。未登录显示登录入口，未配置 Key 时提示并给出去设置页的链接
 - 都走 `src/api/client.ts` 的 `apiGet` / `apiPut` 等封装，统一处理 baseURL、非 2xx 和网络错误，并带上会话 Cookie；页面都有加载中 / 失败重试 / 空数据三种状态
 - 首页和音标页只额外取「条目数 / 元音数 / 辅音数」做展示，接口挂了会退化成不带数字的文案，不挡住入口
 

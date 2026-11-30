@@ -63,6 +63,14 @@ public class AiSettingsService {
                 .map(credential -> cipher.decrypt(credential.getEncryptedKey()));
     }
 
+    /** 用户自定义的接口地址（可空，空则用 DeepSeek 官方地址） */
+    public Optional<String> baseUrl(Long userId) {
+        return credentials
+                .findByUserIdAndProvider(userId, PROVIDER_DEEPSEEK)
+                .map(UserAiCredential::getBaseUrl)
+                .filter(value -> value != null && !value.isBlank());
+    }
+
     private View toView(UserAiCredential credential) {
         Instant updated = credential.getUpdatedAt() != null
                 ? credential.getUpdatedAt()

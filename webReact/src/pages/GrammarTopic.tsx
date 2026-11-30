@@ -8,6 +8,7 @@ import {
   type GrammarTopicSummary,
 } from '../api/grammar.ts'
 import { fetchVocabSeriesByTopic, type VocabSeriesSummary } from '../api/vocabulary.ts'
+import AiExamples from '../components/AiExamples.tsx'
 import styles from './GrammarTopic.module.css'
 
 interface TopicPage {
@@ -158,6 +159,9 @@ function GrammarTopicView({ categoryKey, topicKey }: { categoryKey: string; topi
                 ))}
               </ol>
             </section>
+
+            {/* key 随条目变化：切到别的语法点时重置生成结果与「我的例句」 */}
+            <AiExamples key={active.id} section={active} />
 
             {relatedSeries.length > 0 && (
               <section className={styles.block}>
