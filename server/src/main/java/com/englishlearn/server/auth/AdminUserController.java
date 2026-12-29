@@ -3,7 +3,6 @@ package com.englishlearn.server.auth;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -51,16 +50,13 @@ public class AdminUserController {
                 : users.findByNicknameContainingIgnoreCase(q.trim(), pageable);
 
         List<Long> ids = result.getContent().stream().map(AppUser::getId).toList();
-        Map<Long, UserIdentity> identityByUser = ids.isEmpty()
+        Map<Long, List<UserIdentity>> identitiesByUser = ids.isEmpty()
                 ? Map.of()
                 : identities.findByUserIdIn(ids).stream()
-                        .collect(Collectors.toMap(
-                                identity -> identity.getUser().getId(),
-                                Function.identity(),
-                                (first, second) -> first));
+                        .collect(Collectors.groupingBy(identity -> identity.getUser().getId()));
 
         List<AuthDtos.AdminUserRow> items = result.getContent().stream()
-                .map(user -> toRow(user, identityByUser.get(user.getId())))
+                .map(user -> toRow(user, identitiesByUser.getOrDefault(user.getId(), List.of())))
                 .toList();
 
         return new AuthDtos.AdminUserPage(items, result.getTotalElements(), pageIndex + 1, pageSize);
@@ -73,21 +69,21 @@ public class AdminUserController {
             @PathVariable Long id, @RequestBody AuthDtos.StatusRequest request) {
         AppUser user = auth.requireUser(id);
         AppUser updated = auth.setStatus(user, request.status());
-        UserIdentity identity = identities.findByUserIdAndProvider(updated.getId(), AuthService.PROVIDER_BILI)
-                .orElse(null);
-        return toRow(updated, identity);
+        List<UserIdentity> list = identities.findByUserId(updated.getId());
+        return toRow(updated, list);
     }
 
-    private AuthDtos.AdminUserRow toRow(AppUser user, UserIdentity identity) {
-        boolean admin = identity != null && auth.isAdmin(user);
+    private AuthDtos.AdminUserRow toRow(AppUser user, List<UserIdentity> userIdentities) {
+        boolean admin = auth.isAdminByIdentities(userIdentities);
+        UserIdentity primary = userIdentities.isEmpty() ? null : userIdentities.getFirst();
         return new AuthDtos.AdminUserRow(
                 user.getId(),
                 user.getNickname(),
                 user.getAvatar(),
                 admin ? "ADMIN" : "USER",
                 user.getStatus(),
-                identity == null ? "" : identity.getProvider(),
-                identity == null ? "" : identity.getSubject(),
+                primary == null ? "" : primary.getProvider(),
+                primary == null ? "" : primary.getSubject(),
                 user.getCreatedAt() == null ? "" : FMT.format(user.getCreatedAt()),
                 user.getLastLoginAt() == null ? "" : FMT.format(user.getLastLoginAt()));
     }

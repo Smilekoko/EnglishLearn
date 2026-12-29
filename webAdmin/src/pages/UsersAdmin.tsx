@@ -92,12 +92,22 @@ function UsersAdmin() {
     {
       title: '登录方式',
       dataIndex: 'provider',
-      width: 180,
+      width: 240,
       render: (_, row) => (
-        <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-          {row.provider || '—'}
-          {row.subject ? ` · ${row.subject}` : ''}
-        </Typography.Text>
+        <Space size={6} wrap>
+          {row.provider === 'google' ? (
+            <Tag color="blue">Google</Tag>
+          ) : row.provider === 'bilibili' ? (
+            <Tag color="cyan">B 站</Tag>
+          ) : (
+            <Tag>{row.provider || '—'}</Tag>
+          )}
+          {row.subject && (
+            <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+              {row.subject}
+            </Typography.Text>
+          )}
+        </Space>
       ),
     },
     {

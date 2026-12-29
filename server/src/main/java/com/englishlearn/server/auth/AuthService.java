@@ -12,121 +12,69 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
-/** 登录、会话与用户资料。所有第三方登录方式最终都落到 app_users + user_identities。 */
+/** 登录、会话与用户资料。所有第三方登录方式（Google / B 站）统一落到 app_users + user_identities。 */
 @Service
 public class AuthService {
 
+    public static final String PROVIDER_GOOGLE = "google";
     public static final String PROVIDER_BILI = "bilibili";
 
     private final AppUserRepository users;
     private final UserIdentityRepository identities;
     private final AuthSessionRepository sessions;
     private final AuthProperties props;
-    private final BiliClient bili;
-    private final TransactionTemplate transactionTemplate;
     private final SecureRandom random = new SecureRandom();
 
     public AuthService(
             AppUserRepository users,
             UserIdentityRepository identities,
             AuthSessionRepository sessions,
-            AuthProperties props,
-            BiliClient bili,
-            PlatformTransactionManager transactionManager) {
+            AuthProperties props) {
         this.users = users;
         this.identities = identities;
         this.sessions = sessions;
         this.props = props;
-        this.bili = bili;
-        this.transactionTemplate = new TransactionTemplate(transactionManager);
-    }
-
-    public record QrView(String key, String svg, int expiresIn) {
     }
 
     public record LoginResult(AppUser user, String token) {
     }
 
-    public QrView startBiliQr() {
-        BiliClient.Start start = bili.generate();
-        return new QrView(start.key(), QrSvg.render(start.url()), 180);
+    @Transactional
+    public LoginResult loginWithOAuth(OAuthClient.OAuthProfile profile) {
+        AppUser user = upsertOAuthUser(profile);
+        String token = createSession(user);
+        return new LoginResult(user, token);
     }
 
-    /**
-     * status: pending / scanned / ok / expired / failed；ok 时附带用户与新会话 token。
-     *
-     * <p>网络请求（poll / crossDomain / nav）不放在事务里，避免轮询期间长时间占着数据库连接；
-     * 只有拿到资料后的写库操作走一个短事务。
-     */
-    public PollResult pollBiliQr(String key) {
-        BiliClient.State state = bili.poll(key);
-        return switch (state.code()) {
-            case 86101 -> new PollResult("pending", null, null, "");
-            case 86090 -> new PollResult("scanned", null, null, "");
-            case 0 -> {
-                // 关键一步：请求 crossDomain 链接，B 站才会把 SESSDATA 写进 cookie jar
-                bili.follow(key, state.followUrl());
-                BiliClient.Profile profile = bili.nav(key);
-                if (profile == null) {
-                    // cookie 写入可能比响应慢一拍，稍等再读一次
-                    try {
-                        Thread.sleep(300L);
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
-                    }
-                    profile = bili.nav(key);
-                }
-                bili.forget(key);
-                if (profile == null) {
-                    yield new PollResult("failed", null, null, "扫码成功但获取账号信息失败，请刷新二维码重试");
-                }
-                BiliClient.Profile resolved = profile;
-                LoginResult login = transactionTemplate.execute(status -> {
-                    AppUser user = upsertBiliUser(resolved);
-                    return new LoginResult(user, createSession(user));
-                });
-                if (login == null) {
-                    yield new PollResult("failed", null, null, "登录信息保存失败，请重试");
-                }
-                yield new PollResult("ok", login.user(), login.token(), "");
-            }
-            default -> {
-                bili.forget(key);
-                String message = state.message() == null || state.message().isBlank()
-                        ? "二维码已过期，请刷新"
-                        : state.message();
-                yield new PollResult("expired", null, null, message);
-            }
-        };
-    }
-
-    public record PollResult(String status, AppUser user, String token, String message) {
-    }
-
-    private AppUser upsertBiliUser(BiliClient.Profile profile) {
-        String mid = profile.mid() == null ? "" : profile.mid().trim();
-        if (mid.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "没有拿到 B 站账号信息");
+    private AppUser upsertOAuthUser(OAuthClient.OAuthProfile profile) {
+        String subject = profile.subject() == null ? "" : profile.subject().trim();
+        if (subject.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "没有拿到第三方账号标识");
         }
-        String nickname = profile.name() == null || profile.name().isBlank() ? "B站用户" + mid : profile.name();
-        String avatar = profile.avatar() == null ? "" : profile.avatar();
+        String nickname = profile.nickname() == null || profile.nickname().isBlank()
+                ? "用户"
+                : profile.nickname().trim();
+        if (nickname.length() > 64) {
+            nickname = nickname.substring(0, 64);
+        }
+        String avatar = profile.avatar() == null ? "" : profile.avatar().trim();
 
-        UserIdentity identity = identities.findByProviderAndSubject(PROVIDER_BILI, mid).orElse(null);
+        UserIdentity identity =
+                identities.findByProviderAndSubject(profile.provider(), subject).orElse(null);
         AppUser user;
         if (identity == null) {
             user = users.save(new AppUser(nickname, avatar));
-            identities.save(new UserIdentity(user, PROVIDER_BILI, mid, nickname, avatar));
+            identities.save(new UserIdentity(user, profile.provider(), subject, nickname, avatar));
         } else {
-            identity.updateProfile(nickname, avatar);
+            String nextAvatar = avatar.isEmpty() ? identity.getAvatar() : avatar;
+            identity.updateProfile(nickname, nextAvatar);
             identities.save(identity);
             user = identity.getUser();
-            // 昵称允许用户在站内改过，登录时不覆盖；头像跟随 B 站
-            user.updateProfile(user.getNickname(), avatar);
+            // 昵称允许用户在站内改过，登录时不覆盖；头像跟随第三方刷新
+            user.updateProfile(user.getNickname(), nextAvatar == null ? "" : nextAvatar);
         }
 
         if ("BANNED".equals(user.getStatus())) {
@@ -165,32 +113,47 @@ public class AuthService {
         }
     }
 
-    /** 管理员由环境变量 ADMIN_MIDS 里的 B 站 mid 决定，不落库 */
+    /** 管理员由邮箱白名单（默认含 qq179621228@gmail.com）或 B 站标识白名单决定，不落库 */
     public boolean isAdmin(AppUser user) {
-        return identities.findByUserIdAndProvider(user.getId(), PROVIDER_BILI)
-                .map(identity -> props.getAdminMids().contains(identity.getSubject()))
-                .orElse(false);
+        return isAdminByIdentities(identities.findByUserId(user.getId()));
     }
 
-    public String roleOf(AppUser user) {
-        return isAdmin(user) ? "ADMIN" : "USER";
+    public boolean isAdminByIdentities(List<UserIdentity> userIdentities) {
+        for (UserIdentity identity : userIdentities) {
+            String subject = identity.getSubject() == null ? "" : identity.getSubject().trim();
+            if (PROVIDER_GOOGLE.equals(identity.getProvider())
+                    && props.getAdminEmails().contains(subject.toLowerCase())) {
+                return true;
+            }
+            if (PROVIDER_BILI.equals(identity.getProvider())
+                    && props.getAdminMids().contains(subject)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public String providerOf(AppUser user) {
-        return identities.findByUserIdAndProvider(user.getId(), PROVIDER_BILI)
-                .map(UserIdentity::getProvider)
-                .orElse("");
-    }
+    public AuthDtos.UserView viewOf(AppUser user) {
+        List<UserIdentity> list = identities.findByUserId(user.getId());
+        UserIdentity google = list.stream()
+                .filter(item -> PROVIDER_GOOGLE.equals(item.getProvider()))
+                .findFirst()
+                .orElse(null);
+        UserIdentity bili = list.stream()
+                .filter(item -> PROVIDER_BILI.equals(item.getProvider()))
+                .findFirst()
+                .orElse(null);
+        UserIdentity primary = google != null ? google : (bili != null ? bili : (list.isEmpty() ? null : list.getFirst()));
 
-    /** B 站 mid，登录页会显示出来，方便站长把自己加进 ADMIN_MIDS */
-    public String subjectOf(AppUser user) {
-        return identities.findByUserIdAndProvider(user.getId(), PROVIDER_BILI)
-                .map(UserIdentity::getSubject)
-                .orElse("");
-    }
-
-    public List<UserIdentity> identitiesOf(AppUser user) {
-        return identities.findByUserId(user.getId());
+        return new AuthDtos.UserView(
+                user.getId(),
+                user.getNickname(),
+                user.getAvatar(),
+                isAdminByIdentities(list) ? "ADMIN" : "USER",
+                user.getStatus(),
+                primary == null ? "" : primary.getProvider(),
+                google == null ? "" : google.getSubject(),
+                bili == null ? "" : bili.getSubject());
     }
 
     public AppUser rename(AppUser user, String nickname) {
@@ -214,10 +177,6 @@ public class AuthService {
         String next = "BANNED".equals(status) ? "BANNED" : "ACTIVE";
         user.setStatus(next);
         return users.save(user);
-    }
-
-    public long countUsers() {
-        return users.count();
     }
 
     private static String sha256(String value) {

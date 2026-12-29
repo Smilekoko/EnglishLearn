@@ -1,24 +1,22 @@
 import { Hono } from 'hono'
 import type { AppBindings, AppContext, AuthUserRow } from '../env.ts'
 import { ApiHttpError, readJsonBody } from '../lib/http.ts'
-import { isAdminUser, PROVIDER_BILI, roleForSubject } from './auth.ts'
+import { isAdminByIdentities, isAdminUser, type UserIdentitySummary } from './auth.ts'
 
-interface IdentityRow {
+interface IdentityRow extends UserIdentitySummary {
   user_id: number
-  provider: string
-  subject: string
 }
 
-function toAdminRow(user: AuthUserRow, identity: IdentityRow | undefined, env: AppBindings) {
-  const subject = identity?.subject ?? ''
+function toAdminRow(user: AuthUserRow, identities: UserIdentitySummary[], env: AppBindings) {
+  const primary = identities[0]
   return {
     id: Number(user.id),
     nickname: user.nickname,
     avatar: user.avatar,
-    role: roleForSubject(env, subject),
+    role: isAdminByIdentities(env, identities) ? 'ADMIN' : 'USER',
     status: user.status,
-    provider: identity?.provider ?? '',
-    subject,
+    provider: primary?.provider ?? '',
+    subject: primary?.subject ?? '',
     createdAt: user.created_at ?? '',
     lastLoginAt: user.last_login_at ?? '',
   }
@@ -26,7 +24,7 @@ function toAdminRow(user: AuthUserRow, identity: IdentityRow | undefined, env: A
 
 export const adminRoutes = new Hono<AppContext>()
 
-/** 保护 /api/admin/**：必须已登录且 B 站 mid 在 ADMIN_MIDS 白名单中 */
+/** 保护 /api/admin/**：必须已登录且在管理员白名单中（默认含 qq179621228@gmail.com） */
 adminRoutes.use('*', async (c, next) => {
   if (c.req.method === 'OPTIONS') {
     await next()
@@ -83,25 +81,25 @@ adminRoutes.get('/users', async (c) => {
     total = Number((countRes.results?.[0] as { cnt?: number } | undefined)?.cnt ?? 0)
   }
 
-  const identityByUser = new Map<number, IdentityRow>()
+  const identitiesByUser = new Map<number, UserIdentitySummary[]>()
   if (users.length > 0) {
     const placeholders = users.map(() => '?').join(', ')
     const ids = users.map((u) => u.id)
     const { results } = await c.env.DB.prepare(
-      `SELECT user_id, provider, subject FROM user_identities WHERE user_id IN (${placeholders})`,
+      `SELECT user_id, provider, subject FROM user_identities WHERE user_id IN (${placeholders}) ORDER BY id ASC`,
     )
       .bind(...ids)
       .all<IdentityRow>()
 
     for (const row of results) {
-      if (!identityByUser.has(row.user_id)) {
-        identityByUser.set(row.user_id, row)
-      }
+      const list = identitiesByUser.get(row.user_id) ?? []
+      list.push({ provider: row.provider, subject: row.subject })
+      identitiesByUser.set(row.user_id, list)
     }
   }
 
   return c.json({
-    items: users.map((u) => toAdminRow(u, identityByUser.get(u.id), c.env)),
+    items: users.map((u) => toAdminRow(u, identitiesByUser.get(u.id) ?? [], c.env)),
     total,
     page,
     size,
@@ -132,11 +130,11 @@ adminRoutes.patch('/users/:id', async (c) => {
     .bind(nextStatus, id)
     .run()
 
-  const identity = await c.env.DB.prepare(
-    'SELECT user_id, provider, subject FROM user_identities WHERE user_id = ? AND provider = ? LIMIT 1',
+  const { results: identities } = await c.env.DB.prepare(
+    'SELECT provider, subject FROM user_identities WHERE user_id = ? ORDER BY id ASC',
   )
-    .bind(id, PROVIDER_BILI)
-    .first<IdentityRow>()
+    .bind(id)
+    .all<UserIdentitySummary>()
 
-  return c.json(toAdminRow({ ...existing, status: nextStatus }, identity ?? undefined, c.env))
+  return c.json(toAdminRow({ ...existing, status: nextStatus }, identities, c.env))
 })

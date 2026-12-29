@@ -31,16 +31,32 @@
 
 ---
 
-## 二、首次部署后补充运行时密钥（仅 AI 与管理员功能需要）
+## 二、首次部署后配置运行时密钥（Google OAuth / AI / 管理员）
 
-首次 `git push` 部署完成后，`englishlearn` 会从「纯静态资产 Worker」自动切换为「完整 Worker」，此时进入 **设置 → 运行时变量和密钥** 添加以下 2 个 Secret：
+进入 `englishlearn` Worker → **设置 → 运行时变量和密钥** 添加以下 Secret：
 
-| 变量名 | 说明 |
-|---|---|
-| `AI_SECRET_KEY` | 加密用户 DeepSeek API Key 的主密钥（任意 32 位以上随机字符串） |
-| `ADMIN_MIDS` | 管理员 B 站 `mid` 白名单，多个用英文逗号分隔 |
+| 变量名 | 必填 | 说明 |
+|---|---|---|
+| `GOOGLE_CLIENT_ID` | **登录必填** | Google Cloud Console OAuth 2.0 客户端 ID |
+| `GOOGLE_CLIENT_SECRET` | **登录必填** | Google Cloud Console OAuth 2.0 客户端密钥 |
+| `AI_SECRET_KEY` | AI 功能需要 | 加密用户 DeepSeek API Key 的主密钥（任意 32 位以上随机字符串） |
+| `BILI_CLIENT_ID` | 可选 | B 站开放平台 OAuth 2.0 应用 ID（需企业/开放平台审核并开通 `USER_INFO`） |
+| `BILI_CLIENT_SECRET` | 可选 | B 站开放平台 OAuth 2.0 应用密钥 |
+| `ADMIN_EMAILS` | 可选 | 额外管理员 Google 邮箱（逗号分隔）；**默认已内置 `qq179621228@gmail.com`，不填即可直接进后台** |
+| `ADMIN_MIDS` | 可选 | 额外管理员 B 站 `openid` / `mid`（逗号分隔） |
 
-> 公开内容（首页、语法、音标、词库）和 B 站扫码登录在配置 Secrets 之前即可正常工作；仅保存 DeepSeek Key 需要 `AI_SECRET_KEY`，管理后台需要 `ADMIN_MIDS`。
+### Google OAuth 2.0 回调地址配置
+
+在 [Google Cloud Console → API 和服务 → 凭据](https://console.cloud.google.com/apis/credentials) 创建「Web 应用」OAuth 客户端 ID，并在 **已获授权的重定向 URI** 中添加：
+- 线上 Worker：`https://englishlearn.qq179621228.workers.dev/api/auth/oauth/google/callback`
+- 本地开发（可选）：`http://localhost:5173/api/auth/oauth/google/callback`、`http://localhost:5174/api/auth/oauth/google/callback`
+
+### B 站开放平台 OAuth 2.0（可选）
+
+原 B 站网页扫码接口在 Cloudflare 海外节点会被风控拦截，已改为标准 OAuth 2.0 授权登录。若已通过 B 站开放平台审核并获得 `USER_INFO` 权限，在开放平台回调地址填入：
+- `https://englishlearn.qq179621228.workers.dev/api/auth/oauth/bilibili/callback`
+
+并在 Worker Secrets 填入 `BILI_CLIENT_ID` 和 `BILI_CLIENT_SECRET` 后，登录页的「使用 B 站账号授权登录」按钮会自动启用。
 
 ---
 

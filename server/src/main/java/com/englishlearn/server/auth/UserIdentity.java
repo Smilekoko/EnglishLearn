@@ -34,12 +34,12 @@ public class UserIdentity {
     @JoinColumn(name = "user_id", nullable = false)
     private AppUser user;
 
-    /** bilibili / github / wechat / password */
+    /** google / bilibili */
     @Column(nullable = false, length = 32)
     private String provider;
 
-    /** 该提供方里的唯一标识：B 站是 mid，GitHub 是 id，密码登录是用户名 */
-    @Column(nullable = false, length = 64)
+    /** 该提供方里的唯一标识：Google 为小写邮箱（或 sub），B 站为 openid / mid */
+    @Column(nullable = false, length = 191)
     private String subject;
 
     @Column(length = 64)

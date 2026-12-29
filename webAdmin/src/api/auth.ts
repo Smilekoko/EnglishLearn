@@ -1,5 +1,14 @@
 import { apiGet, apiPost } from './client.ts'
 
+const API_BASE = import.meta.env.VITE_API_BASE ?? ''
+
+export type OAuthProvider = 'google' | 'bilibili'
+
+export interface AuthProviders {
+  google: boolean
+  bilibili: boolean
+}
+
 export interface AuthUser {
   id: number
   nickname: string
@@ -7,30 +16,27 @@ export interface AuthUser {
   /** ADMIN / USER */
   role: string
   status: string
-  /** B 站 mid；非管理员被拒时页面会显示出来，方便加进 ADMIN_MIDS */
+  /** google / bilibili */
+  provider: string
+  /** Google 邮箱 */
+  email: string
+  /** B 站标识（openid / mid） */
   mid: string
 }
 
-export interface QrStart {
-  key: string
-  svg: string
-  expiresIn: number
+export function fetchAuthProviders(signal?: AbortSignal): Promise<AuthProviders> {
+  return apiGet<AuthProviders>('/api/auth/providers', signal)
 }
 
-export type QrStatus = 'pending' | 'scanned' | 'ok' | 'expired' | 'failed'
-
-export interface PollResult {
-  status: QrStatus
-  user: AuthUser | null
-  message: string
-}
-
-export function startBiliQr(): Promise<QrStart> {
-  return apiPost<QrStart>('/api/auth/bili/qr')
-}
-
-export function pollBiliQr(key: string, signal?: AbortSignal): Promise<PollResult> {
-  return apiGet<PollResult>(`/api/auth/bili/qr/${encodeURIComponent(key)}`, signal)
+export function buildOAuthStartUrl(
+  provider: OAuthProvider,
+  options: { returnTo: string; loginPath: string },
+): string {
+  const params = new URLSearchParams({
+    returnTo: options.returnTo,
+    loginPath: options.loginPath,
+  })
+  return `${API_BASE}/api/auth/oauth/${provider}/start?${params.toString()}`
 }
 
 export function fetchMe(signal?: AbortSignal): Promise<AuthUser> {

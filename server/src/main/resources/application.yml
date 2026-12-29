@@ -32,12 +32,22 @@ logging:
 
 app:
   auth:
-    # 管理员白名单：B 站 mid，逗号分隔（如 "123456,234567"）；为空则没人能进后台
+    # 管理员 Google 邮箱白名单（逗号分隔）；代码里默认始终包含 qq179621228@gmail.com
+    admin-emails: ${ADMIN_EMAILS:qq179621228@gmail.com}
+    # 管理员 B 站标识白名单（逗号分隔，兼容旧配置与 B 站开放平台 openid）
     admin-mids: ${ADMIN_MIDS:}
     # 会话有效期（天）
     session-days: ${AUTH_SESSION_DAYS:30}
     # 线上用 https 时设为 true，cookie 只在 https 下发送
     cookie-secure: ${AUTH_COOKIE_SECURE:false}
+    # Google OAuth 2.0 凭据
+    google-client-id: ${GOOGLE_CLIENT_ID:}
+    google-client-secret: ${GOOGLE_CLIENT_SECRET:}
+    # B 站开放平台 OAuth 2.0 凭据（可选）
+    bili-client-id: ${BILI_CLIENT_ID:}
+    bili-client-secret: ${BILI_CLIENT_SECRET:}
+    # 可选：显式指定 OAuth 回调根域名（如 https://example.com），为空则自动取当前请求域名
+    oauth-redirect-base: ${OAUTH_REDIRECT_BASE:}
 
   ai:
     # 加密用户 API Key 的主密钥（Base64 32 字节 / 十六进制 / 任意字符串均可）。

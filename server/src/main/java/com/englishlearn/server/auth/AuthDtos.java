@@ -5,10 +5,18 @@ import java.util.List;
 /** 鉴权与用户管理对外的 JSON 结构。 */
 public record AuthDtos() {
 
-    public record UserView(Long id, String nickname, String avatar, String role, String status, String mid) {
+    public record ProvidersResponse(boolean google, boolean bilibili) {
     }
 
-    public record PollResponse(String status, UserView user, String message) {
+    public record UserView(
+            Long id,
+            String nickname,
+            String avatar,
+            String role,
+            String status,
+            String provider,
+            String email,
+            String mid) {
     }
 
     public record RenameRequest(String nickname) {
@@ -30,9 +38,5 @@ public record AuthDtos() {
     }
 
     public record AdminUserPage(List<AdminUserRow> items, long total, int page, int size) {
-    }
-
-    public static UserView view(AppUser user, String role, String mid) {
-        return new UserView(user.getId(), user.getNickname(), user.getAvatar(), role, user.getStatus(), mid);
     }
 }
