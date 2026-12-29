@@ -20,6 +20,10 @@ local.properties
 # 本地工具目录
 .workbuddy/
 
-# 前端（webReact/、webAdmin/）
+# 前端（webReact/、webAdmin/）与 Worker（worker/）
 node_modules/
 dist/
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example

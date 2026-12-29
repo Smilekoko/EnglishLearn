@@ -1,0 +1,25 @@
+{
+  "name": "englishlearn-worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:ci": "wrangler d1 migrations apply english-learn-d1 --remote && node scripts/generate-seed.mjs --out .wrangler/seed.sql && wrangler d1 execute english-learn-d1 --remote --file=.wrangler/seed.sql && wrangler deploy",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "seed:gen": "node scripts/generate-seed.mjs --out .wrangler/seed.sql",
+    "db:migrate:local": "wrangler d1 migrations apply english-learn-d1 --local",
+    "db:migrate:remote": "wrangler d1 migrations apply english-learn-d1 --remote",
+    "db:seed:remote": "node scripts/generate-seed.mjs --out .wrangler/seed.sql && wrangler d1 execute english-learn-d1 --remote --file=.wrangler/seed.sql"
+  },
+  "dependencies": {
+    "hono": "^4.7.0",
+    "uqr": "^0.1.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0",
+    "wrangler": "^4.14.0"
+  }
+}

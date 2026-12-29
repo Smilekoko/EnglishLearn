@@ -1,0 +1,51 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // 与 Cloudflare 控制台已创建的 Worker 名称保持一致
+  "name": "englishlearn",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // 前后端一体化同源部署：前端 webReact 构建产物直接作为 Worker Static Assets 托管，
+  // /api/* 走 Worker 后端，其余静态页面与音频由 Cloudflare 边缘直接返回（不消耗 Worker 请求额度）
+  "assets": {
+    "directory": "../webReact/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // 生产可观测性：同时开启 Workers Logs 和 Traces
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+
+  // D1 数据库绑定（Cloudflare 控制台已创建的 english-learn-d1）
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "english-learn-d1",
+      "database_id": "dfd4fb72-7ff4-4d65-ab37-2d3aa0ec457d",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // 非敏感环境变量（敏感密钥 AI_SECRET_KEY / ADMIN_MIDS 请在 Cloudflare 控制台 Secrets 中配置）
+  "vars": {
+    // 会话有效期（天）
+    "AUTH_SESSION_DAYS": "30",
+    // 线上 HTTPS 下保持 true；本地 http 调试可在 .dev.vars 里覆盖为 false
+    "AUTH_COOKIE_SECURE": "true",
+    // 前后端同源部署，Cookie 用 Lax 即可
+    "AUTH_COOKIE_SAMESITE": "Lax",
+    // 允许本地开发前端跨源携带 Cookie
+    "ALLOWED_ORIGINS": "http://localhost:5173,http://localhost:5174"
+  }
+}

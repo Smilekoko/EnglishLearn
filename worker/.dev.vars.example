@@ -1,0 +1,12 @@
+# 本地 wrangler dev 使用（复制为 .dev.vars，已被 .gitignore 忽略，不要提交到 Git）
+# 线上请在 Cloudflare Dashboard -> Worker -> Settings -> Variables and Secrets 中配置
+
+# 管理员 B 站 mid 白名单（逗号分隔）
+ADMIN_MIDS=
+
+# 加密用户 DeepSeek API Key 的主密钥（建议 32 字节 Base64 或任意长随机串）
+AI_SECRET_KEY=
+
+# 本地 HTTP 调试时把 Cookie Secure 关掉
+AUTH_COOKIE_SECURE=false
+AUTH_COOKIE_SAMESITE=Lax
