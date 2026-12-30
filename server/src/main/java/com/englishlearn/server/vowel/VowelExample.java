@@ -29,6 +29,12 @@ public class VowelExample {
     @Column(length = 32)
     private String ipa;
 
+    @Column(length = 120)
+    private String zh;
+
+    @Column(length = 200)
+    private String note;
+
     @Column(name = "sort_order", nullable = false)
     private int sortOrder;
 
@@ -36,9 +42,11 @@ public class VowelExample {
         // JPA
     }
 
-    public VowelExample(String word, String ipa) {
+    public VowelExample(String word, String ipa, String zh, String note) {
         this.word = word;
         this.ipa = ipa;
+        this.zh = zh;
+        this.note = note;
     }
 
     void attachTo(Vowel vowel, int sortOrder) {
@@ -52,5 +60,13 @@ public class VowelExample {
 
     public String getIpa() {
         return ipa;
+    }
+
+    public String getZh() {
+        return zh;
+    }
+
+    public String getNote() {
+        return note;
     }
 }

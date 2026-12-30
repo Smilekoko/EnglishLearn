@@ -1,63 +1,450 @@
 [
-  { "symbol": "p",  "kind": "plosive",     "label": "爆破音", "word": "pen",   "wordIpa": "/pen/",    "tip": "双唇紧闭再突然放开，声带不振动，词首送气明显", "sortOrder": 1,
-    "examples": [{ "word": "pig", "ipa": "/pɪɡ/" }, { "word": "top", "ipa": "/tɒp/" }] },
-  { "symbol": "b",  "kind": "plosive",     "label": "爆破音", "word": "bag",   "wordIpa": "/bæɡ/",    "tip": "双唇爆破，声带振动，送气比 p 弱", "sortOrder": 2,
-    "examples": [{ "word": "book", "ipa": "/bʊk/" }, { "word": "cab", "ipa": "/kæb/" }] },
-  { "symbol": "t",  "kind": "plosive",     "label": "爆破音", "word": "tea",   "wordIpa": "/tiː/",    "tip": "舌尖抵上齿龈再弹开，清音不振动", "sortOrder": 3,
-    "examples": [{ "word": "ten", "ipa": "/ten/" }, { "word": "cat", "ipa": "/kæt/" }] },
-  { "symbol": "d",  "kind": "plosive",     "label": "爆破音", "word": "dog",   "wordIpa": "/dɒɡ/",    "tip": "舌尖抵上齿龈再弹开，声带振动", "sortOrder": 4,
-    "examples": [{ "word": "door", "ipa": "/dɔː/" }, { "word": "bed", "ipa": "/bed/" }] },
-  { "symbol": "k",  "kind": "plosive",     "label": "爆破音", "word": "key",   "wordIpa": "/kiː/",    "tip": "舌根抵软腭再放开，清音；词尾也带轻微送气", "sortOrder": 5,
-    "examples": [{ "word": "cat", "ipa": "/kæt/" }, { "word": "book", "ipa": "/bʊk/" }] },
-  { "symbol": "g",  "kind": "plosive",     "label": "爆破音", "word": "go",    "wordIpa": "/ɡəʊ/",    "tip": "舌根抵软腭爆破，声带振动", "sortOrder": 6,
-    "examples": [{ "word": "game", "ipa": "/ɡeɪm/" }, { "word": "bag", "ipa": "/bæɡ/" }] },
-
-  { "symbol": "f",  "kind": "fricative",   "label": "摩擦音", "word": "fish",  "wordIpa": "/fɪʃ/",    "tip": "上齿轻触下唇，气流摩擦而出，清音", "sortOrder": 7,
-    "examples": [{ "word": "five", "ipa": "/faɪv/" }, { "word": "leaf", "ipa": "/liːf/" }] },
-  { "symbol": "v",  "kind": "fricative",   "label": "摩擦音", "word": "very",  "wordIpa": "/ˈveri/",  "tip": "与 f 同口型，但声带振动，别读成 w", "sortOrder": 8,
-    "examples": [{ "word": "five", "ipa": "/faɪv/" }, { "word": "love", "ipa": "/lʌv/" }] },
-  { "symbol": "θ",  "kind": "fricative",   "label": "摩擦音", "word": "think", "wordIpa": "/θɪŋk/",   "tip": "舌尖轻放上下齿之间，清音，别读成 s", "sortOrder": 9,
-    "examples": [{ "word": "three", "ipa": "/θriː/" }, { "word": "bath", "ipa": "/bɑːθ/" }] },
-  { "symbol": "ð",  "kind": "fricative",   "label": "摩擦音", "word": "this",  "wordIpa": "/ðɪs/",    "tip": "舌尖轻放齿间，声带振动，别读成 z", "sortOrder": 10,
-    "examples": [{ "word": "mother", "ipa": "/ˈmʌðə/" }, { "word": "breathe", "ipa": "/briːð/" }] },
-  { "symbol": "s",  "kind": "fricative",   "label": "摩擦音", "word": "see",   "wordIpa": "/siː/",    "tip": "舌尖接近齿龈，气流从缝隙摩擦，清音", "sortOrder": 11,
-    "examples": [{ "word": "sun", "ipa": "/sʌn/" }, { "word": "bus", "ipa": "/bʌs/" }] },
-  { "symbol": "z",  "kind": "fricative",   "label": "摩擦音", "word": "zoo",   "wordIpa": "/zuː/",    "tip": "与 s 同口型，但声带振动", "sortOrder": 12,
-    "examples": [{ "word": "zero", "ipa": "/ˈzɪərəʊ/" }, { "word": "is", "ipa": "/ɪz/" }] },
-  { "symbol": "ʃ",  "kind": "fricative",   "label": "摩擦音", "word": "she",   "wordIpa": "/ʃiː/",    "tip": "双唇略前突，舌位比 s 靠后，似「西」但更圆", "sortOrder": 13,
-    "examples": [{ "word": "fish", "ipa": "/fɪʃ/" }, { "word": "sure", "ipa": "/ʃʊə/" }] },
-  { "symbol": "ʒ",  "kind": "fricative",   "label": "摩擦音", "word": "measure", "wordIpa": "/ˈmeʒə/", "tip": "ʃ 的浊音，多出现在法语借词里", "sortOrder": 14,
-    "examples": [{ "word": "vision", "ipa": "/ˈvɪʒn/" }, { "word": "usually", "ipa": "/ˈjuːʒuəli/" }] },
-  { "symbol": "h",  "kind": "fricative",   "label": "摩擦音", "word": "hat",   "wordIpa": "/hæt/",    "tip": "气流从喉部轻擦而出，口型随后面的元音变", "sortOrder": 15,
-    "examples": [{ "word": "hot", "ipa": "/hɒt/" }, { "word": "behind", "ipa": "/bɪˈhaɪnd/" }] },
-
-  { "symbol": "tʃ", "kind": "affricate",   "label": "破擦音", "word": "chair", "wordIpa": "/tʃeə/",   "tip": "t 的爆破加 ʃ 的摩擦，清音，似「拆」", "sortOrder": 16,
-    "examples": [{ "word": "watch", "ipa": "/wɒtʃ/" }, { "word": "teacher", "ipa": "/ˈtiːtʃə/" }] },
-  { "symbol": "dʒ", "kind": "affricate",   "label": "破擦音", "word": "job",   "wordIpa": "/dʒɒb/",   "tip": "d 的爆破加 ʒ 的摩擦，浊音，似「之」", "sortOrder": 17,
-    "examples": [{ "word": "age", "ipa": "/eɪdʒ/" }, { "word": "bridge", "ipa": "/brɪdʒ/" }] },
-  { "symbol": "tr", "kind": "affricate",   "label": "破擦音", "word": "tree",  "wordIpa": "/triː/",   "tip": "t 与 r 快速连读，似「戳」", "sortOrder": 18,
-    "examples": [{ "word": "train", "ipa": "/treɪn/" }, { "word": "street", "ipa": "/striːt/" }] },
-  { "symbol": "dr", "kind": "affricate",   "label": "破擦音", "word": "dream", "wordIpa": "/driːm/",  "tip": "d 与 r 快速连读，浊音，似「桌」", "sortOrder": 19,
-    "examples": [{ "word": "drive", "ipa": "/draɪv/" }, { "word": "children", "ipa": "/ˈtʃɪldrən/" }] },
-  { "symbol": "ts", "kind": "affricate",   "label": "破擦音", "word": "cats",  "wordIpa": "/kæts/",   "tip": "t 与 s 连读，似「次」，多见于复数词尾", "sortOrder": 20,
-    "examples": [{ "word": "it's", "ipa": "/ɪts/" }, { "word": "students", "ipa": "/ˈstjuːdnts/" }] },
-  { "symbol": "dz", "kind": "affricate",   "label": "破擦音", "word": "beds",  "wordIpa": "/bedz/",   "tip": "d 与 z 连读，浊音，似「资」", "sortOrder": 21,
-    "examples": [{ "word": "needs", "ipa": "/niːdz/" }, { "word": "words", "ipa": "/wɜːdz/" }] },
-
-  { "symbol": "m",  "kind": "nasal",       "label": "鼻音",   "word": "man",   "wordIpa": "/mæn/",    "tip": "双唇闭合，气流从鼻腔出，声带振动", "sortOrder": 22,
-    "examples": [{ "word": "mum", "ipa": "/mʌm/" }, { "word": "come", "ipa": "/kʌm/" }] },
-  { "symbol": "n",  "kind": "nasal",       "label": "鼻音",   "word": "no",    "wordIpa": "/nəʊ/",    "tip": "舌尖抵上齿龈，气流从鼻腔出", "sortOrder": 23,
-    "examples": [{ "word": "name", "ipa": "/neɪm/" }, { "word": "sun", "ipa": "/sʌn/" }] },
-  { "symbol": "ŋ",  "kind": "nasal",       "label": "鼻音",   "word": "sing",  "wordIpa": "/sɪŋ/",    "tip": "舌根抵软腭，气流从鼻腔出，多在词尾 -ng", "sortOrder": 24,
-    "examples": [{ "word": "long", "ipa": "/lɒŋ/" }, { "word": "English", "ipa": "/ˈɪŋɡlɪʃ/" }] },
-
-  { "symbol": "l",  "kind": "lateral",     "label": "边音",   "word": "leg",   "wordIpa": "/leɡ/",    "tip": "舌尖抵上齿龈，气流从舌两侧出；词尾的 l 更含糊", "sortOrder": 25,
-    "examples": [{ "word": "light", "ipa": "/laɪt/" }, { "word": "ball", "ipa": "/bɔːl/" }] },
-
-  { "symbol": "r",  "kind": "approximant", "label": "半元音", "word": "red",   "wordIpa": "/red/",    "tip": "舌尖卷起但不碰硬腭，双唇略圆，别读成汉语「日」", "sortOrder": 26,
-    "examples": [{ "word": "right", "ipa": "/raɪt/" }, { "word": "car", "ipa": "/kɑː/" }] },
-  { "symbol": "j",  "kind": "approximant", "label": "半元音", "word": "yes",   "wordIpa": "/jes/",    "tip": "舌面前部抬向硬腭，快速滑向元音，似「耶」", "sortOrder": 27,
-    "examples": [{ "word": "year", "ipa": "/jɪə/" }, { "word": "music", "ipa": "/ˈmjuːzɪk/" }] },
-  { "symbol": "w",  "kind": "approximant", "label": "半元音", "word": "we",    "wordIpa": "/wiː/",    "tip": "双唇收圆前突，快速滑向元音，似「我」", "sortOrder": 28,
-    "examples": [{ "word": "water", "ipa": "/ˈwɔːtə/" }, { "word": "quick", "ipa": "/kwɪk/" }] }
+  {
+    "symbol": "p", "slug": "p", "kind": "plosive", "label": "爆破音",
+    "word": "pen", "wordIpa": "/pen/", "mouthImage": "consonant_p.svg", "videoFile": "consonant_p.mp4",
+    "tip": "双唇紧闭再突然放开，声带不振动，词首送气明显", "sortOrder": 1,
+    "examples": [
+      { "word": "pig",    "ipa": "/pɪɡ/",     "zh": "猪",     "note": "词首 p 送气明显" },
+      { "word": "top",    "ipa": "/tɒp/",     "zh": "顶部",   "note": "词尾 p 可轻微爆破" },
+      { "word": "paper",  "ipa": "/ˈpeɪpə/",  "zh": "纸",     "note": "词首与词中均有 /p/" },
+      { "word": "apple",  "ipa": "/ˈæpl/",    "zh": "苹果",   "note": "双写 pp 仍只发一个 /p/" },
+      { "word": "happy",  "ipa": "/ˈhæpi/",   "zh": "开心的", "note": "双写 pp 发 /p/" },
+      { "word": "park",   "ipa": "/pɑːk/",    "zh": "公园",   "note": "词首 p 送气" },
+      { "word": "sleep",  "ipa": "/sliːp/",   "zh": "睡觉",   "note": "词尾 p 清音收口" },
+      { "word": "cup",    "ipa": "/kʌp/",     "zh": "杯子",   "note": "词尾 p 发 /p/" },
+      { "word": "sport",  "ipa": "/spɔːt/",   "zh": "运动",   "note": "s 后 p 不送气（接近 b 听感）" }
+    ]
+  },
+  {
+    "symbol": "b", "slug": "b", "kind": "plosive", "label": "爆破音",
+    "word": "bag", "wordIpa": "/bæɡ/", "mouthImage": "consonant_b.svg", "videoFile": "consonant_b.mp4",
+    "tip": "双唇爆破，声带振动，送气比 p 弱", "sortOrder": 2,
+    "examples": [
+      { "word": "book",   "ipa": "/bʊk/",     "zh": "书",     "note": "词首 b 声带振动" },
+      { "word": "cab",    "ipa": "/kæb/",     "zh": "出租车", "note": "词尾 b 注意轻浊化" },
+      { "word": "boy",    "ipa": "/bɔɪ/",     "zh": "男孩",   "note": "词首 b 发 /b/" },
+      { "word": "ball",   "ipa": "/bɔːl/",    "zh": "球",     "note": "词首 b 发 /b/" },
+      { "word": "table",  "ipa": "/ˈteɪbl/",  "zh": "桌子",   "note": "词中 b 发 /b/" },
+      { "word": "rabbit", "ipa": "/ˈræbɪt/",  "zh": "兔子",   "note": "双写 bb 发一个 /b/" },
+      { "word": "job",    "ipa": "/dʒɒb/",    "zh": "工作",   "note": "词尾 b 发 /b/" },
+      { "word": "bus",    "ipa": "/bʌs/",     "zh": "公交车", "note": "词首 b 发 /b/" },
+      { "word": "club",   "ipa": "/klʌb/",    "zh": "俱乐部", "note": "词尾 b 发 /b/" }
+    ]
+  },
+  {
+    "symbol": "t", "slug": "t", "kind": "plosive", "label": "爆破音",
+    "word": "tea", "wordIpa": "/tiː/", "mouthImage": "consonant_t.svg", "videoFile": "consonant_t.mp4",
+    "tip": "舌尖抵上齿龈再弹开，清音不振动", "sortOrder": 3,
+    "examples": [
+      { "word": "ten",    "ipa": "/ten/",     "zh": "十",     "note": "词首 t 送气明显" },
+      { "word": "cat",    "ipa": "/kæt/",     "zh": "猫",     "note": "词尾 t 爆破清音" },
+      { "word": "time",   "ipa": "/taɪm/",    "zh": "时间",   "note": "词首 t 发 /t/" },
+      { "word": "table",  "ipa": "/ˈteɪbl/",  "zh": "桌子",   "note": "词首 t 发 /t/" },
+      { "word": "water",  "ipa": "/ˈwɔːtə/",  "zh": "水",     "note": "英式清晰发 /t/" },
+      { "word": "city",   "ipa": "/ˈsɪti/",   "zh": "城市",   "note": "英式词中发 /t/" },
+      { "word": "letter", "ipa": "/ˈletə/",   "zh": "信；字母", "note": "双写 tt 发一个 /t/" },
+      { "word": "hat",    "ipa": "/hæt/",     "zh": "帽子",   "note": "词尾 t 发 /t/" },
+      { "word": "star",   "ipa": "/stɑː/",    "zh": "星星",   "note": "s 后 t 不送气" }
+    ]
+  },
+  {
+    "symbol": "d", "slug": "d", "kind": "plosive", "label": "爆破音",
+    "word": "dog", "wordIpa": "/dɒɡ/", "mouthImage": "consonant_d.svg", "videoFile": "consonant_d.mp4",
+    "tip": "舌尖抵上齿龈再弹开，声带振动", "sortOrder": 4,
+    "examples": [
+      { "word": "door",   "ipa": "/dɔː/",     "zh": "门",     "note": "词首 d 声带振动" },
+      { "word": "bed",    "ipa": "/bed/",     "zh": "床",     "note": "词尾 d 发 /d/" },
+      { "word": "day",    "ipa": "/deɪ/",     "zh": "一天",   "note": "词首 d 发 /d/" },
+      { "word": "desk",   "ipa": "/desk/",    "zh": "书桌",   "note": "词首 d 发 /d/" },
+      { "word": "red",    "ipa": "/red/",     "zh": "红色",   "note": "词尾 d 发 /d/" },
+      { "word": "food",   "ipa": "/fuːd/",    "zh": "食物",   "note": "词尾 d 发 /d/" },
+      { "word": "ladder", "ipa": "/ˈlædə/",   "zh": "梯子",   "note": "双写 dd 发一个 /d/" },
+      { "word": "today",  "ipa": "/təˈdeɪ/",  "zh": "今天",   "note": "词中 d 发 /d/" },
+      { "word": "head",   "ipa": "/hed/",     "zh": "头",     "note": "词尾 d 发 /d/" }
+    ]
+  },
+  {
+    "symbol": "k", "slug": "k", "kind": "plosive", "label": "爆破音",
+    "word": "key", "wordIpa": "/kiː/", "mouthImage": "consonant_k.svg", "videoFile": "consonant_k.mp4",
+    "tip": "舌根抵软腭再放开，清音；词尾也带轻微送气", "sortOrder": 5,
+    "examples": [
+      { "word": "cat",    "ipa": "/kæt/",     "zh": "猫",     "note": "c 在 a/o/u 前发 /k/" },
+      { "word": "book",   "ipa": "/bʊk/",     "zh": "书",     "note": "词尾 k 发 /k/" },
+      { "word": "cup",    "ipa": "/kʌp/",     "zh": "杯子",   "note": "字母 c 发 /k/" },
+      { "word": "cake",   "ipa": "/keɪk/",    "zh": "蛋糕",   "note": "c 与 k 均发 /k/" },
+      { "word": "milk",   "ipa": "/mɪlk/",    "zh": "牛奶",   "note": "词尾 k 发 /k/" },
+      { "word": "school", "ipa": "/skuːl/",   "zh": "学校",   "note": "组合 ch 也可发 /k/" },
+      { "word": "clock",  "ipa": "/klɒk/",    "zh": "时钟",   "note": "组合 ck 发 /k/" },
+      { "word": "kite",   "ipa": "/kaɪt/",    "zh": "风筝",   "note": "字母 k 发 /k/" },
+      { "word": "quick",  "ipa": "/kwɪk/",    "zh": "快的",   "note": "qu 中的 q 发 /k/" }
+    ]
+  },
+  {
+    "symbol": "g", "slug": "g", "kind": "plosive", "label": "爆破音",
+    "word": "go", "wordIpa": "/ɡəʊ/", "mouthImage": "consonant_g.svg", "videoFile": "consonant_g.mp4",
+    "tip": "舌根抵软腭爆破，声带振动", "sortOrder": 6,
+    "examples": [
+      { "word": "game",   "ipa": "/ɡeɪm/",    "zh": "游戏",   "note": "词首 g 声带振动" },
+      { "word": "bag",    "ipa": "/bæɡ/",     "zh": "包",     "note": "词尾 g 发 /ɡ/" },
+      { "word": "big",    "ipa": "/bɪɡ/",     "zh": "大的",   "note": "词尾 g 发 /ɡ/" },
+      { "word": "dog",    "ipa": "/dɒɡ/",     "zh": "狗",     "note": "词尾 g 发 /ɡ/" },
+      { "word": "girl",   "ipa": "/ɡɜːl/",    "zh": "女孩",   "note": "特殊：g 在 i 前仍发 /ɡ/" },
+      { "word": "green",  "ipa": "/ɡriːn/",   "zh": "绿色",   "note": "词首 g 发 /ɡ/" },
+      { "word": "egg",    "ipa": "/eɡ/",      "zh": "鸡蛋",   "note": "双写 gg 发一个 /ɡ/" },
+      { "word": "good",   "ipa": "/ɡʊd/",     "zh": "好的",   "note": "词首 g 发 /ɡ/" },
+      { "word": "glass",  "ipa": "/ɡlɑːs/",   "zh": "玻璃杯", "note": "词首 g 发 /ɡ/" }
+    ]
+  },
+  {
+    "symbol": "f", "slug": "f", "kind": "fricative", "label": "摩擦音",
+    "word": "fish", "wordIpa": "/fɪʃ/", "mouthImage": "consonant_f.svg", "videoFile": "consonant_f.mp4",
+    "tip": "上齿轻触下唇，气流摩擦而出，清音", "sortOrder": 7,
+    "examples": [
+      { "word": "five",   "ipa": "/faɪv/",    "zh": "五",     "note": "词首 f 清音摩擦" },
+      { "word": "leaf",   "ipa": "/liːf/",    "zh": "树叶",   "note": "词尾 f 发 /f/" },
+      { "word": "fast",   "ipa": "/fɑːst/",   "zh": "快的",   "note": "词首 f 发 /f/" },
+      { "word": "food",   "ipa": "/fuːd/",    "zh": "食物",   "note": "词首 f 发 /f/" },
+      { "word": "coffee", "ipa": "/ˈkɒfi/",   "zh": "咖啡",   "note": "双写 ff 发 /f/" },
+      { "word": "phone",  "ipa": "/fəʊn/",    "zh": "电话",   "note": "组合 ph 发 /f/" },
+      { "word": "photo",  "ipa": "/ˈfəʊtəʊ/", "zh": "照片",   "note": "组合 ph 发 /f/" },
+      { "word": "laugh",  "ipa": "/lɑːf/",    "zh": "笑",     "note": "词尾 gh 发 /f/" },
+      { "word": "half",   "ipa": "/hɑːf/",    "zh": "一半",   "note": "词尾 f 发 /f/" }
+    ]
+  },
+  {
+    "symbol": "v", "slug": "v", "kind": "fricative", "label": "摩擦音",
+    "word": "very", "wordIpa": "/ˈveri/", "mouthImage": "consonant_v.svg", "videoFile": "consonant_v.mp4",
+    "tip": "与 f 同口型，但声带振动，别读成 w", "sortOrder": 8,
+    "examples": [
+      { "word": "five",   "ipa": "/faɪv/",    "zh": "五",     "note": "词尾 ve 发 /v/" },
+      { "word": "love",   "ipa": "/lʌv/",     "zh": "爱",     "note": "上齿轻咬下唇振动" },
+      { "word": "voice",  "ipa": "/vɔɪs/",    "zh": "嗓音",   "note": "词首 v 发 /v/" },
+      { "word": "visit",  "ipa": "/ˈvɪzɪt/",  "zh": "拜访",   "note": "词首 v 发 /v/" },
+      { "word": "have",   "ipa": "/hæv/",     "zh": "有",     "note": "词尾 ve 发 /v/" },
+      { "word": "give",   "ipa": "/ɡɪv/",     "zh": "给",     "note": "词尾 ve 发 /v/" },
+      { "word": "seven",  "ipa": "/ˈsevn/",   "zh": "七",     "note": "词中 v 发 /v/" },
+      { "word": "river",  "ipa": "/ˈrɪvə/",   "zh": "河流",   "note": "词中 v 发 /v/" },
+      { "word": "movie",  "ipa": "/ˈmuːvi/",  "zh": "电影",   "note": "词中 v 发 /v/" }
+    ]
+  },
+  {
+    "symbol": "θ", "slug": "th", "kind": "fricative", "label": "摩擦音",
+    "word": "think", "wordIpa": "/θɪŋk/", "mouthImage": "consonant_th.svg", "videoFile": "consonant_th.mp4",
+    "tip": "舌尖轻放上下齿之间，清音，别读成 s", "sortOrder": 9,
+    "examples": [
+      { "word": "three",  "ipa": "/θriː/",    "zh": "三",     "note": "舌尖伸出轻触上齿" },
+      { "word": "bath",   "ipa": "/bɑːθ/",    "zh": "洗澡",   "note": "词尾 th 清音" },
+      { "word": "thank",  "ipa": "/θæŋk/",    "zh": "感谢",   "note": "词首 th 清音" },
+      { "word": "thin",   "ipa": "/θɪn/",     "zh": "瘦的",   "note": "词首 th 清音" },
+      { "word": "month",  "ipa": "/mʌnθ/",    "zh": "月份",   "note": "词尾 th 清音" },
+      { "word": "mouth",  "ipa": "/maʊθ/",    "zh": "嘴",     "note": "词尾 th 清音" },
+      { "word": "tooth",  "ipa": "/tuːθ/",    "zh": "牙齿",   "note": "词尾 th 清音" },
+      { "word": "math",   "ipa": "/mæθ/",     "zh": "数学",   "note": "词尾 th 清音" },
+      { "word": "both",   "ipa": "/bəʊθ/",    "zh": "两者都", "note": "词尾 th 清音" }
+    ]
+  },
+  {
+    "symbol": "ð", "slug": "dh", "kind": "fricative", "label": "摩擦音",
+    "word": "this", "wordIpa": "/ðɪs/", "mouthImage": "consonant_dh.svg", "videoFile": "consonant_dh.mp4",
+    "tip": "舌尖轻放齿间，声带振动，别读成 z", "sortOrder": 10,
+    "examples": [
+      { "word": "mother", "ipa": "/ˈmʌðə/",   "zh": "母亲",   "note": "词中 th 多读浊音 /ð/" },
+      { "word": "breathe","ipa": "/briːð/",   "zh": "呼吸",   "note": "动词词尾 the 读 /ð/" },
+      { "word": "that",   "ipa": "/ðæt/",     "zh": "那个",   "note": "代词词首 th 读 /ð/" },
+      { "word": "they",   "ipa": "/ðeɪ/",     "zh": "他们",   "note": "代词词首 th 读 /ð/" },
+      { "word": "there",  "ipa": "/ðeə/",     "zh": "那里",   "note": "词首 th 读 /ð/" },
+      { "word": "father", "ipa": "/ˈfɑːðə/",  "zh": "父亲",   "note": "词中 th 读 /ð/" },
+      { "word": "brother","ipa": "/ˈbrʌðə/",  "zh": "兄弟",   "note": "词中 th 读 /ð/" },
+      { "word": "with",   "ipa": "/wɪð/",     "zh": "和；用", "note": "常见读 /ð/" },
+      { "word": "weather","ipa": "/ˈweðə/",   "zh": "天气",   "note": "词中 th 读 /ð/" }
+    ]
+  },
+  {
+    "symbol": "s", "slug": "s", "kind": "fricative", "label": "摩擦音",
+    "word": "see", "wordIpa": "/siː/", "mouthImage": "consonant_s.svg", "videoFile": "consonant_s.mp4",
+    "tip": "舌尖接近齿龈，气流从缝隙摩擦，清音", "sortOrder": 11,
+    "examples": [
+      { "word": "sun",    "ipa": "/sʌn/",     "zh": "太阳",   "note": "词首 s 清音" },
+      { "word": "bus",    "ipa": "/bʌs/",     "zh": "公交车", "note": "词尾 s 清音" },
+      { "word": "sit",    "ipa": "/sɪt/",     "zh": "坐",     "note": "词首 s 发 /s/" },
+      { "word": "city",   "ipa": "/ˈsɪti/",   "zh": "城市",   "note": "c 在 i/e/y 前发 /s/" },
+      { "word": "face",   "ipa": "/feɪs/",    "zh": "脸",     "note": "字母组合 ce 发 /s/" },
+      { "word": "ice",    "ipa": "/aɪs/",     "zh": "冰",     "note": "ce 发 /s/" },
+      { "word": "class",  "ipa": "/klɑːs/",   "zh": "班级",   "note": "双写 ss 发 /s/" },
+      { "word": "desk",   "ipa": "/desk/",    "zh": "书桌",   "note": "词中 s 发 /s/" },
+      { "word": "sleep",  "ipa": "/sliːp/",   "zh": "睡觉",   "note": "词首 s 发 /s/" }
+    ]
+  },
+  {
+    "symbol": "z", "slug": "z", "kind": "fricative", "label": "摩擦音",
+    "word": "zoo", "wordIpa": "/zuː/", "mouthImage": "consonant_z.svg", "videoFile": "consonant_z.mp4",
+    "tip": "与 s 同口型，但声带振动", "sortOrder": 12,
+    "examples": [
+      { "word": "zero",   "ipa": "/ˈzɪərəʊ/", "zh": "零",     "note": "词首 z 浊音摩擦" },
+      { "word": "is",     "ipa": "/ɪz/",      "zh": "是",     "note": "元音后的 s 常读 /z/" },
+      { "word": "nose",   "ipa": "/nəʊz/",    "zh": "鼻子",   "note": "两个元音间的 s 读 /z/" },
+      { "word": "music",  "ipa": "/ˈmjuːzɪk/","zh": "音乐",   "note": "s 在元音间读 /z/" },
+      { "word": "busy",   "ipa": "/ˈbɪzi/",   "zh": "忙碌的", "note": "s 读 /z/" },
+      { "word": "easy",   "ipa": "/ˈiːzi/",   "zh": "容易的", "note": "s 读 /z/" },
+      { "word": "size",   "ipa": "/saɪz/",    "zh": "尺码",   "note": "词尾 ze 读 /z/" },
+      { "word": "lazy",   "ipa": "/ˈleɪzi/",  "zh": "懒惰的", "note": "z 读 /z/" },
+      { "word": "prize",  "ipa": "/praɪz/",   "zh": "奖品",   "note": "ze 读 /z/" }
+    ]
+  },
+  {
+    "symbol": "ʃ", "slug": "sh", "kind": "fricative", "label": "摩擦音",
+    "word": "she", "wordIpa": "/ʃiː/", "mouthImage": "consonant_sh.svg", "videoFile": "consonant_sh.mp4",
+    "tip": "双唇略前突，舌位比 s 靠后，似「西」但更圆", "sortOrder": 13,
+    "examples": [
+      { "word": "fish",   "ipa": "/fɪʃ/",     "zh": "鱼",     "note": "组合 sh 发 /ʃ/" },
+      { "word": "sure",   "ipa": "/ʃʊə/",     "zh": "确定",   "note": "特殊：s 在 ure 前发 /ʃ/" },
+      { "word": "shop",   "ipa": "/ʃɒp/",     "zh": "商店",   "note": "词首 sh 发 /ʃ/" },
+      { "word": "ship",   "ipa": "/ʃɪp/",     "zh": "船",     "note": "词首 sh 发 /ʃ/" },
+      { "word": "shoe",   "ipa": "/ʃuː/",     "zh": "鞋子",   "note": "词首 sh 发 /ʃ/" },
+      { "word": "wash",   "ipa": "/wɒʃ/",     "zh": "洗",     "note": "词尾 sh 发 /ʃ/" },
+      { "word": "sugar",  "ipa": "/ˈʃʊɡə/",   "zh": "糖",     "note": "特殊：词首 s 发 /ʃ/" },
+      { "word": "station","ipa": "/ˈsteɪʃn/", "zh": "车站",   "note": "后缀 -tion 发 /ʃn/" },
+      { "word": "short",  "ipa": "/ʃɔːt/",    "zh": "短的",   "note": "词首 sh 发 /ʃ/" }
+    ]
+  },
+  {
+    "symbol": "ʒ", "slug": "zh", "kind": "fricative", "label": "摩擦音",
+    "word": "measure", "wordIpa": "/ˈmeʒə/", "mouthImage": "consonant_zh.svg", "videoFile": "consonant_zh.mp4",
+    "tip": "ʃ 的浊音，多出现在法语借词里", "sortOrder": 14,
+    "examples": [
+      { "word": "vision",     "ipa": "/ˈvɪʒn/",      "zh": "视力；愿景", "note": "元音后的 -sion 发 /ʒn/" },
+      { "word": "usually",    "ipa": "/ˈjuːʒuəli/",  "zh": "通常",       "note": "字母 s 发 /ʒ/" },
+      { "word": "pleasure",   "ipa": "/ˈpleʒə/",     "zh": "愉快",       "note": "-sure 发 /ʒə/" },
+      { "word": "treasure",   "ipa": "/ˈtreʒə/",     "zh": "宝藏",       "note": "-sure 发 /ʒə/" },
+      { "word": "decision",   "ipa": "/dɪˈsɪʒn/",    "zh": "决定",       "note": "-sion 发 /ʒn/" },
+      { "word": "television", "ipa": "/ˈtelɪvɪʒn/",  "zh": "电视",       "note": "-sion 发 /ʒn/" },
+      { "word": "casual",     "ipa": "/ˈkæʒuəl/",    "zh": "随意的",     "note": "字母 s 发 /ʒ/" },
+      { "word": "garage",     "ipa": "/ˈɡærɑːʒ/",    "zh": "车库",       "note": "词尾 -ge 可发 /ʒ/" },
+      { "word": "leisure",    "ipa": "/ˈleʒə/",      "zh": "闲暇",       "note": "-sure 发 /ʒə/" }
+    ]
+  },
+  {
+    "symbol": "h", "slug": "h", "kind": "fricative", "label": "摩擦音",
+    "word": "hat", "wordIpa": "/hæt/", "mouthImage": "consonant_h.svg", "videoFile": "consonant_h.mp4",
+    "tip": "气流从喉部轻擦而出，口型随后面的元音变", "sortOrder": 15,
+    "examples": [
+      { "word": "hot",    "ipa": "/hɒt/",     "zh": "热的",   "note": "轻呼气流，别读成汉语「赫」" },
+      { "word": "behind", "ipa": "/bɪˈhaɪnd/","zh": "在后面", "note": "词中 h 发 /h/" },
+      { "word": "hand",   "ipa": "/hænd/",    "zh": "手",     "note": "词首 h 发 /h/" },
+      { "word": "house",  "ipa": "/haʊs/",    "zh": "房子",   "note": "词首 h 发 /h/" },
+      { "word": "home",   "ipa": "/həʊm/",    "zh": "家",     "note": "词首 h 发 /h/" },
+      { "word": "happy",  "ipa": "/ˈhæpi/",   "zh": "开心的", "note": "词首 h 发 /h/" },
+      { "word": "heart",  "ipa": "/hɑːt/",    "zh": "心脏",   "note": "词首 h 发 /h/" },
+      { "word": "who",    "ipa": "/huː/",     "zh": "谁",     "note": "组合 wh 在 o 前发 /h/" },
+      { "word": "whose",  "ipa": "/huːz/",    "zh": "谁的",   "note": "组合 wh 在 o 前发 /h/" }
+    ]
+  },
+  {
+    "symbol": "tʃ", "slug": "ch", "kind": "affricate", "label": "破擦音",
+    "word": "chair", "wordIpa": "/tʃeə/", "mouthImage": "consonant_ch.svg", "videoFile": "consonant_ch.mp4",
+    "tip": "t 的爆破加 ʃ 的摩擦，清音，似「拆」", "sortOrder": 16,
+    "examples": [
+      { "word": "watch",   "ipa": "/wɒtʃ/",    "zh": "手表",   "note": "组合 tch 发 /tʃ/" },
+      { "word": "teacher", "ipa": "/ˈtiːtʃə/", "zh": "老师",   "note": "组合 ch 发 /tʃ/" },
+      { "word": "child",   "ipa": "/tʃaɪld/",  "zh": "孩子",   "note": "词首 ch 发 /tʃ/" },
+      { "word": "cheese",  "ipa": "/tʃiːz/",   "zh": "奶酪",   "note": "词首 ch 发 /tʃ/" },
+      { "word": "much",    "ipa": "/mʌtʃ/",    "zh": "许多",   "note": "词尾 ch 发 /tʃ/" },
+      { "word": "lunch",   "ipa": "/lʌntʃ/",   "zh": "午餐",   "note": "词尾 ch 发 /tʃ/" },
+      { "word": "kitchen", "ipa": "/ˈkɪtʃɪn/", "zh": "厨房",   "note": "组合 tch 发 /tʃ/" },
+      { "word": "picture", "ipa": "/ˈpɪktʃə/", "zh": "图片",   "note": "-ture 中的 t 发 /tʃ/" },
+      { "word": "match",   "ipa": "/mætʃ/",    "zh": "比赛",   "note": "组合 tch 发 /tʃ/" }
+    ]
+  },
+  {
+    "symbol": "dʒ", "slug": "jh", "kind": "affricate", "label": "破擦音",
+    "word": "job", "wordIpa": "/dʒɒb/", "mouthImage": "consonant_jh.svg", "videoFile": "consonant_jh.mp4",
+    "tip": "d 的爆破加 ʒ 的摩擦，浊音，似「之」", "sortOrder": 17,
+    "examples": [
+      { "word": "age",    "ipa": "/eɪdʒ/",    "zh": "年龄",   "note": "词尾 ge 发 /dʒ/" },
+      { "word": "bridge", "ipa": "/brɪdʒ/",   "zh": "桥",     "note": "组合 dge 发 /dʒ/" },
+      { "word": "jump",   "ipa": "/dʒʌmp/",   "zh": "跳",     "note": "字母 j 发 /dʒ/" },
+      { "word": "juice",  "ipa": "/dʒuːs/",   "zh": "果汁",   "note": "字母 j 发 /dʒ/" },
+      { "word": "orange", "ipa": "/ˈɒrɪndʒ/", "zh": "橙子",   "note": "词尾 ge 发 /dʒ/" },
+      { "word": "page",   "ipa": "/peɪdʒ/",   "zh": "页",     "note": "词尾 ge 发 /dʒ/" },
+      { "word": "gym",    "ipa": "/dʒɪm/",    "zh": "健身房", "note": "g 在 y 前常发 /dʒ/" },
+      { "word": "enjoy",  "ipa": "/ɪnˈdʒɔɪ/", "zh": "享受",   "note": "字母 j 发 /dʒ/" },
+      { "word": "large",  "ipa": "/lɑːdʒ/",   "zh": "大的",   "note": "词尾 ge 发 /dʒ/" }
+    ]
+  },
+  {
+    "symbol": "tr", "slug": "tr", "kind": "affricate", "label": "破擦音",
+    "word": "tree", "wordIpa": "/triː/", "mouthImage": "consonant_tr.svg", "videoFile": "consonant_tr.mp4",
+    "tip": "t 与 r 快速连读，似「戳」", "sortOrder": 18,
+    "examples": [
+      { "word": "train",  "ipa": "/treɪn/",   "zh": "火车",   "note": "双唇略圆滑向 /r/" },
+      { "word": "street", "ipa": "/striːt/",  "zh": "街道",   "note": "s 后 tr 略弱送气" },
+      { "word": "try",    "ipa": "/traɪ/",    "zh": "尝试",   "note": "词首 tr 连读" },
+      { "word": "trip",   "ipa": "/trɪp/",    "zh": "旅行",   "note": "词首 tr 连读" },
+      { "word": "travel", "ipa": "/ˈtrævl/",  "zh": "旅行",   "note": "词首 tr 连读" },
+      { "word": "true",   "ipa": "/truː/",    "zh": "真实的", "note": "词首 tr 连读" },
+      { "word": "truck",  "ipa": "/trʌk/",    "zh": "卡车",   "note": "词首 tr 连读" },
+      { "word": "strong", "ipa": "/strɒŋ/",   "zh": "强壮的", "note": "s 后 tr 连读" },
+      { "word": "trust",  "ipa": "/trʌst/",   "zh": "信任",   "note": "词首 tr 连读" }
+    ]
+  },
+  {
+    "symbol": "dr", "slug": "dr", "kind": "affricate", "label": "破擦音",
+    "word": "dream", "wordIpa": "/driːm/", "mouthImage": "consonant_dr.svg", "videoFile": "consonant_dr.mp4",
+    "tip": "d 与 r 快速连读，浊音，似「桌」", "sortOrder": 19,
+    "examples": [
+      { "word": "drive",    "ipa": "/draɪv/",    "zh": "驾驶",   "note": "浊音声带振动" },
+      { "word": "children", "ipa": "/ˈtʃɪldrən/","zh": "孩子们", "note": "词中 dr 连读" },
+      { "word": "drink",    "ipa": "/drɪŋk/",    "zh": "喝",     "note": "词首 dr 连读" },
+      { "word": "dress",    "ipa": "/dres/",     "zh": "连衣裙", "note": "词首 dr 连读" },
+      { "word": "draw",     "ipa": "/drɔː/",     "zh": "画画",   "note": "词首 dr 连读" },
+      { "word": "drop",     "ipa": "/drɒp/",     "zh": "掉落",   "note": "词首 dr 连读" },
+      { "word": "dry",      "ipa": "/draɪ/",     "zh": "干的",   "note": "词首 dr 连读" },
+      { "word": "drum",     "ipa": "/drʌm/",     "zh": "鼓",     "note": "词首 dr 连读" },
+      { "word": "address",  "ipa": "/əˈdres/",   "zh": "地址",   "note": "词中 dr 连读" }
+    ]
+  },
+  {
+    "symbol": "ts", "slug": "ts", "kind": "affricate", "label": "破擦音",
+    "word": "cats", "wordIpa": "/kæts/", "mouthImage": "consonant_ts.svg", "videoFile": "consonant_ts.mp4",
+    "tip": "t 与 s 连读，似「次」，多见于复数词尾", "sortOrder": 20,
+    "examples": [
+      { "word": "it's",     "ipa": "/ɪts/",       "zh": "它是",     "note": "t 与 s 紧接" },
+      { "word": "students", "ipa": "/ˈstjuːdnts/","zh": "学生们",   "note": "复数词尾 ts" },
+      { "word": "hats",     "ipa": "/hæts/",      "zh": "帽子（复）", "note": "复数词尾 ts" },
+      { "word": "seats",    "ipa": "/siːts/",     "zh": "座位（复）", "note": "复数词尾 ts" },
+      { "word": "gets",     "ipa": "/ɡets/",      "zh": "得到（三单）", "note": "三单词尾 ts" },
+      { "word": "lights",   "ipa": "/laɪts/",     "zh": "灯（复）",   "note": "复数词尾 ts" },
+      { "word": "parents",  "ipa": "/ˈpeərənts/", "zh": "父母",       "note": "复数词尾 ts" },
+      { "word": "boots",    "ipa": "/buːts/",     "zh": "靴子",       "note": "复数词尾 ts" },
+      { "word": "nuts",     "ipa": "/nʌts/",      "zh": "坚果（复）", "note": "复数词尾 ts" }
+    ]
+  },
+  {
+    "symbol": "dz", "slug": "dz", "kind": "affricate", "label": "破擦音",
+    "word": "beds", "wordIpa": "/bedz/", "mouthImage": "consonant_dz.svg", "videoFile": "consonant_dz.mp4",
+    "tip": "d 与 z 连读，浊音，似「资」", "sortOrder": 21,
+    "examples": [
+      { "word": "needs",   "ipa": "/niːdz/",   "zh": "需要（三单）", "note": "浊辅音 d 后 s 读 /z/" },
+      { "word": "words",   "ipa": "/wɜːdz/",   "zh": "单词（复）",   "note": "复数词尾 ds 读 /dz/" },
+      { "word": "hands",   "ipa": "/hændz/",   "zh": "手（复）",     "note": "复数词尾 ds 读 /dz/" },
+      { "word": "friends", "ipa": "/frendz/",  "zh": "朋友们",       "note": "复数词尾 ds 读 /dz/" },
+      { "word": "birds",   "ipa": "/bɜːdz/",   "zh": "鸟（复）",     "note": "复数词尾 ds 读 /dz/" },
+      { "word": "kids",    "ipa": "/kɪdz/",    "zh": "孩子们",       "note": "复数词尾 ds 读 /dz/" },
+      { "word": "reads",   "ipa": "/riːdz/",   "zh": "读（三单）",   "note": "三单词尾 ds 读 /dz/" },
+      { "word": "clouds",  "ipa": "/klaʊdz/",  "zh": "云（复）",     "note": "复数词尾 ds 读 /dz/" },
+      { "word": "cards",   "ipa": "/kɑːdz/",   "zh": "卡片（复）",   "note": "复数词尾 ds 读 /dz/" }
+    ]
+  },
+  {
+    "symbol": "m", "slug": "m", "kind": "nasal", "label": "鼻音",
+    "word": "man", "wordIpa": "/mæn/", "mouthImage": "consonant_m.svg", "videoFile": "consonant_m.mp4",
+    "tip": "双唇闭合，气流从鼻腔出，声带振动", "sortOrder": 22,
+    "examples": [
+      { "word": "mum",    "ipa": "/mʌm/",     "zh": "妈妈",   "note": "词首词尾均闭合双唇" },
+      { "word": "come",   "ipa": "/kʌm/",     "zh": "来",     "note": "词尾 m 务必闭唇" },
+      { "word": "milk",   "ipa": "/mɪlk/",    "zh": "牛奶",   "note": "词首 m 发 /m/" },
+      { "word": "map",    "ipa": "/mæp/",     "zh": "地图",   "note": "词首 m 发 /m/" },
+      { "word": "room",   "ipa": "/ruːm/",    "zh": "房间",   "note": "词尾 m 闭唇收音" },
+      { "word": "time",   "ipa": "/taɪm/",    "zh": "时间",   "note": "词尾 me 闭唇收音" },
+      { "word": "summer", "ipa": "/ˈsʌmə/",   "zh": "夏天",   "note": "双写 mm 发一个 /m/" },
+      { "word": "home",   "ipa": "/həʊm/",    "zh": "家",     "note": "词尾 m 闭唇" },
+      { "word": "name",   "ipa": "/neɪm/",    "zh": "名字",   "note": "词尾 m 闭唇" }
+    ]
+  },
+  {
+    "symbol": "n", "slug": "n", "kind": "nasal", "label": "鼻音",
+    "word": "no", "wordIpa": "/nəʊ/", "mouthImage": "consonant_n.svg", "videoFile": "consonant_n.mp4",
+    "tip": "舌尖抵上齿龈，气流从鼻腔出", "sortOrder": 23,
+    "examples": [
+      { "word": "name",   "ipa": "/neɪm/",    "zh": "名字",   "note": "舌尖贴上齿龈" },
+      { "word": "sun",    "ipa": "/sʌn/",     "zh": "太阳",   "note": "词尾 n 别滑成 ng" },
+      { "word": "ten",    "ipa": "/ten/",     "zh": "十",     "note": "词尾 n 轻顶齿龈" },
+      { "word": "pen",    "ipa": "/pen/",     "zh": "钢笔",   "note": "词尾 n 发 /n/" },
+      { "word": "nice",   "ipa": "/naɪs/",    "zh": "好的",   "note": "词首 n 发 /n/" },
+      { "word": "nose",   "ipa": "/nəʊz/",    "zh": "鼻子",   "note": "词首 n 发 /n/" },
+      { "word": "dinner", "ipa": "/ˈdɪnə/",   "zh": "晚餐",   "note": "双写 nn 发一个 /n/" },
+      { "word": "night",  "ipa": "/naɪt/",    "zh": "夜晚",   "note": "词首 n 发 /n/" },
+      { "word": "know",   "ipa": "/nəʊ/",     "zh": "知道",   "note": "组合 kn 中 k 不发音" }
+    ]
+  },
+  {
+    "symbol": "ŋ", "slug": "ng", "kind": "nasal", "label": "鼻音",
+    "word": "sing", "wordIpa": "/sɪŋ/", "mouthImage": "consonant_ng.svg", "videoFile": "consonant_ng.mp4",
+    "tip": "舌根抵软腭，气流从鼻腔出，多在词尾 -ng", "sortOrder": 24,
+    "examples": [
+      { "word": "long",    "ipa": "/lɒŋ/",     "zh": "长的",   "note": "词尾 ng 只发 /ŋ/ 不加 /ɡ/" },
+      { "word": "English", "ipa": "/ˈɪŋɡlɪʃ/", "zh": "英语",   "note": "n 在 g 前读 /ŋɡ/" },
+      { "word": "song",    "ipa": "/sɒŋ/",     "zh": "歌曲",   "note": "词尾 ng 发 /ŋ/" },
+      { "word": "ring",    "ipa": "/rɪŋ/",     "zh": "戒指；响", "note": "词尾 ng 发 /ŋ/" },
+      { "word": "king",    "ipa": "/kɪŋ/",     "zh": "国王",   "note": "词尾 ng 发 /ŋ/" },
+      { "word": "think",   "ipa": "/θɪŋk/",    "zh": "思考",   "note": "n 在 k 前发 /ŋ/" },
+      { "word": "drink",   "ipa": "/drɪŋk/",   "zh": "喝",     "note": "n 在 k 前发 /ŋ/" },
+      { "word": "morning", "ipa": "/ˈmɔːnɪŋ/", "zh": "早晨",   "note": "后缀 -ing 发 /ɪŋ/" },
+      { "word": "young",   "ipa": "/jʌŋ/",     "zh": "年轻的", "note": "词尾 ng 发 /ŋ/" }
+    ]
+  },
+  {
+    "symbol": "l", "slug": "l", "kind": "lateral", "label": "边音",
+    "word": "leg", "wordIpa": "/leɡ/", "mouthImage": "consonant_l.svg", "videoFile": "consonant_l.mp4",
+    "tip": "舌尖抵上齿龈，气流从舌两侧出；词尾的 l 更含糊", "sortOrder": 25,
+    "examples": [
+      { "word": "light",  "ipa": "/laɪt/",    "zh": "光线",   "note": "词首清晰 l（clear l）" },
+      { "word": "ball",   "ipa": "/bɔːl/",    "zh": "球",     "note": "词尾含糊 l（dark l）" },
+      { "word": "love",   "ipa": "/lʌv/",     "zh": "爱",     "note": "词首清晰 l" },
+      { "word": "look",   "ipa": "/lʊk/",     "zh": "看",     "note": "词首清晰 l" },
+      { "word": "school", "ipa": "/skuːl/",   "zh": "学校",   "note": "词尾含糊 l" },
+      { "word": "milk",   "ipa": "/mɪlk/",    "zh": "牛奶",   "note": "词中含糊 l" },
+      { "word": "table",  "ipa": "/ˈteɪbl/",  "zh": "桌子",   "note": "词尾成音节 l" },
+      { "word": "yellow", "ipa": "/ˈjeləʊ/",  "zh": "黄色",   "note": "双写 ll 发一个 /l/" },
+      { "word": "feel",   "ipa": "/fiːl/",    "zh": "感觉",   "note": "词尾含糊 l" }
+    ]
+  },
+  {
+    "symbol": "r", "slug": "r", "kind": "approximant", "label": "半元音",
+    "word": "red", "wordIpa": "/red/", "mouthImage": "consonant_r.svg", "videoFile": "consonant_r.mp4",
+    "tip": "舌尖卷起但不碰硬腭，双唇略圆，别读成汉语「日」", "sortOrder": 26,
+    "examples": [
+      { "word": "right",  "ipa": "/raɪt/",    "zh": "正确；右", "note": "双唇略圆，舌尖不碰上腭" },
+      { "word": "rain",   "ipa": "/reɪn/",    "zh": "雨",       "note": "词首 r 发 /r/" },
+      { "word": "run",    "ipa": "/rʌn/",     "zh": "跑",       "note": "词首 r 发 /r/" },
+      { "word": "read",   "ipa": "/riːd/",    "zh": "读",       "note": "词首 r 发 /r/" },
+      { "word": "room",   "ipa": "/ruːm/",    "zh": "房间",     "note": "词首 r 发 /r/" },
+      { "word": "sorry",  "ipa": "/ˈsɒri/",   "zh": "抱歉",     "note": "双写 rr 发 /r/" },
+      { "word": "carry",  "ipa": "/ˈkæri/",   "zh": "搬运",     "note": "双写 rr 发 /r/" },
+      { "word": "write",  "ipa": "/raɪt/",    "zh": "写",       "note": "组合 wr 中 w 不发音" },
+      { "word": "green",  "ipa": "/ɡriːn/",   "zh": "绿色",     "note": "辅音丛 gr 中的 /r/" }
+    ]
+  },
+  {
+    "symbol": "j", "slug": "j", "kind": "approximant", "label": "半元音",
+    "word": "yes", "wordIpa": "/jes/", "mouthImage": "consonant_j.svg", "videoFile": "consonant_j.mp4",
+    "tip": "舌面前部抬向硬腭，快速滑向元音，似「耶」", "sortOrder": 27,
+    "examples": [
+      { "word": "year",   "ipa": "/jɪə/",       "zh": "年",     "note": "字母 y 在词首元音前发 /j/" },
+      { "word": "music",  "ipa": "/ˈmjuːzɪk/",  "zh": "音乐",   "note": "u 发 /juː/ 含隐藏 /j/" },
+      { "word": "you",    "ipa": "/juː/",       "zh": "你",     "note": "词首 y 发 /j/" },
+      { "word": "yellow", "ipa": "/ˈjeləʊ/",    "zh": "黄色",   "note": "词首 y 发 /j/" },
+      { "word": "young",  "ipa": "/jʌŋ/",       "zh": "年轻的", "note": "词首 y 发 /j/" },
+      { "word": "use",    "ipa": "/juːz/",      "zh": "使用",   "note": "词首 u 发 /juː/" },
+      { "word": "cute",   "ipa": "/kjuːt/",     "zh": "可爱的", "note": "u-e 发 /juː/" },
+      { "word": "student","ipa": "/ˈstjuːdnt/", "zh": "学生",   "note": "英式 u 发 /juː/" },
+      { "word": "new",    "ipa": "/njuː/",      "zh": "新的",   "note": "英式 ew 发 /juː/" }
+    ]
+  },
+  {
+    "symbol": "w", "slug": "w", "kind": "approximant", "label": "半元音",
+    "word": "we", "wordIpa": "/wiː/", "mouthImage": "consonant_w.svg", "videoFile": "consonant_w.mp4",
+    "tip": "双唇收圆前突，快速滑向元音，似「我」", "sortOrder": 28,
+    "examples": [
+      { "word": "water",  "ipa": "/ˈwɔːtə/",  "zh": "水",     "note": "双唇先圆再滑向后元音" },
+      { "word": "quick",  "ipa": "/kwɪk/",    "zh": "快的",   "note": "组合 qu 发 /kw/" },
+      { "word": "window", "ipa": "/ˈwɪndəʊ/", "zh": "窗户",   "note": "词首 w 发 /w/" },
+      { "word": "work",   "ipa": "/wɜːk/",    "zh": "工作",   "note": "词首 w 发 /w/" },
+      { "word": "with",   "ipa": "/wɪð/",     "zh": "和；用", "note": "词首 w 发 /w/" },
+      { "word": "walk",   "ipa": "/wɔːk/",    "zh": "走路",   "note": "词首 w 发 /w/" },
+      { "word": "white",  "ipa": "/waɪt/",    "zh": "白色",   "note": "wh 在非 o 元音前发 /w/" },
+      { "word": "where",  "ipa": "/weə/",     "zh": "哪里",   "note": "组合 wh 发 /w/" },
+      { "word": "quiet",  "ipa": "/ˈkwaɪət/", "zh": "安静的", "note": "组合 qu 发 /kw/" }
+    ]
+  }
 ]

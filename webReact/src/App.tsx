@@ -6,6 +6,7 @@ import GrammarTopic from './pages/GrammarTopic.tsx'
 import Phonetics from './pages/Phonetics.tsx'
 import Vowels from './pages/Vowels.tsx'
 import Consonants from './pages/Consonants.tsx'
+import PhoneticDetail from './pages/PhoneticDetail.tsx'
 import Vocabulary from './pages/Vocabulary.tsx'
 import VocabularySeries from './pages/VocabularySeries.tsx'
 import Login from './pages/Login.tsx'
@@ -60,7 +61,9 @@ function App() {
           <Route path="/grammar/noun" element={<Navigate to="/grammar/word/noun" replace />} />
           <Route path="/phonetics" element={<Phonetics />} />
           <Route path="/phonetics/vowels" element={<Vowels />} />
+          <Route path="/phonetics/vowels/:slug" element={<PhoneticDetail type="vowel" />} />
           <Route path="/phonetics/consonants" element={<Consonants />} />
+          <Route path="/phonetics/consonants/:slug" element={<PhoneticDetail type="consonant" />} />
           <Route path="/vocabulary" element={<Vocabulary />} />
           <Route path="/vocabulary/:seriesId" element={<VocabularySeries />} />
           <Route path="/login" element={<Login />} />

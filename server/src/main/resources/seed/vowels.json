@@ -1,42 +1,342 @@
 [
-  { "symbol": "ɪ",  "kind": "monophthong", "label": "短元音",     "word": "sit",   "wordIpa": "/sɪt/",    "audioFile": "vowel_ih.mp3",    "tip": "口微开，短促，似\"衣\"但更松",          "sortOrder": 1,
-    "examples": [{ "word": "big", "ipa": "/bɪɡ/" }, { "word": "with", "ipa": "/wɪð/" }] },
-  { "symbol": "e",  "kind": "monophthong", "label": "短元音",     "word": "bed",   "wordIpa": "/bed/",    "audioFile": "vowel_e.mp3",     "tip": "似\"诶\"，口半开，短促",                "sortOrder": 2,
-    "examples": [{ "word": "ten", "ipa": "/ten/" }, { "word": "met", "ipa": "/met/" }] },
-  { "symbol": "æ",  "kind": "monophthong", "label": "短元音",     "word": "cat",   "wordIpa": "/kæt/",    "audioFile": "vowel_ae.mp3",    "tip": "口张大，舌尖抵下齿，似\"哎\"",           "sortOrder": 3,
-    "examples": [{ "word": "bag", "ipa": "/bæɡ/" }, { "word": "hand", "ipa": "/hænd/" }] },
-  { "symbol": "ʌ",  "kind": "monophthong", "label": "短元音",     "word": "cup",   "wordIpa": "/kʌp/",    "audioFile": "vowel_uh.mp3",    "tip": "似\"啊\"，口自然半开",                 "sortOrder": 4,
-    "examples": [{ "word": "mum", "ipa": "/mʌm/" }, { "word": "sun", "ipa": "/sʌn/" }] },
-  { "symbol": "ɒ",  "kind": "monophthong", "label": "短元音",     "word": "dog",   "wordIpa": "/dɒɡ/",    "audioFile": "vowel_oh.mp3",    "tip": "似\"哦\"，圆唇，短促",                 "sortOrder": 5,
-    "examples": [{ "word": "box", "ipa": "/bɒks/" }, { "word": "hot", "ipa": "/hɒt/" }] },
-  { "symbol": "iː", "kind": "monophthong", "label": "长元音",     "word": "see",   "wordIpa": "/siː/",    "audioFile": "vowel_ee.mp3",    "tip": "似\"衣\"，唇形扁平，音长拉长",           "sortOrder": 6,
-    "examples": [{ "word": "tea", "ipa": "/tiː/" }, { "word": "sleep", "ipa": "/sliːp/" }] },
-  { "symbol": "ɜː", "kind": "monophthong", "label": "长元音",     "word": "bird",  "wordIpa": "/bɜːd/",   "audioFile": "vowel_er.mp3",    "tip": "似\"额\"，舌位居中",                   "sortOrder": 7,
-    "examples": [{ "word": "her", "ipa": "/hɜː/" }, { "word": "work", "ipa": "/wɜːk/" }] },
-  { "symbol": "ɑː", "kind": "monophthong", "label": "长元音",     "word": "car",   "wordIpa": "/kɑː/",    "audioFile": "vowel_ah.mp3",    "tip": "似\"啊\"，口大张，长音",               "sortOrder": 8,
-    "examples": [{ "word": "class", "ipa": "/klɑːs/" }, { "word": "heart", "ipa": "/hɑːt/" }] },
-  { "symbol": "ɔː", "kind": "monophthong", "label": "长元音",     "word": "door",  "wordIpa": "/dɔː/",    "audioFile": "vowel_aw.mp3",    "tip": "似\"哦\"，圆唇，长音",                 "sortOrder": 9,
-    "examples": [{ "word": "for", "ipa": "/fɔː/" }, { "word": "ball", "ipa": "/bɔːl/" }] },
-  { "symbol": "uː", "kind": "monophthong", "label": "长元音",     "word": "blue",  "wordIpa": "/bluː/",   "audioFile": "vowel_oo.mp3",    "tip": "似\"乌\"，双唇收圆前突",               "sortOrder": 10,
-    "examples": [{ "word": "too", "ipa": "/tuː/" }, { "word": "moon", "ipa": "/muːn/" }] },
-  { "symbol": "ʊ",  "kind": "monophthong", "label": "其他单元音", "word": "put",   "wordIpa": "/pʊt/",    "audioFile": "vowel_u.mp3",     "tip": "似\"乌\"但更松，短促",                 "sortOrder": 11,
-    "examples": [{ "word": "book", "ipa": "/bʊk/" }, { "word": "wood", "ipa": "/wʊd/" }] },
-  { "symbol": "ə",  "kind": "monophthong", "label": "其他单元音", "word": "about", "wordIpa": "/əˈbaʊt/", "audioFile": "vowel_schwa.mp3", "tip": "轻读央元音（schwa），最常见",          "sortOrder": 12,
-    "examples": [{ "word": "teacher", "ipa": "/ˈtiːtʃə/" }, { "word": "paper", "ipa": "/ˈpeɪpə/" }] },
-  { "symbol": "eɪ", "kind": "diphthong",   "label": "合口双元音", "word": "day",   "wordIpa": "/deɪ/",    "audioFile": "vowel_ay.mp3",    "tip": "由 /e/ 滑向 /ɪ/，似\"诶~\"",             "sortOrder": 13,
-    "examples": [{ "word": "name", "ipa": "/neɪm/" }, { "word": "rain", "ipa": "/reɪn/" }] },
-  { "symbol": "aɪ", "kind": "diphthong",   "label": "合口双元音", "word": "time",  "wordIpa": "/taɪm/",   "audioFile": "vowel_ai.mp3",    "tip": "由 /a/ 滑向 /ɪ/，似\"爱\"",             "sortOrder": 14,
-    "examples": [{ "word": "my", "ipa": "/maɪ/" }, { "word": "light", "ipa": "/laɪt/" }] },
-  { "symbol": "ɔɪ", "kind": "diphthong",   "label": "合口双元音", "word": "boy",   "wordIpa": "/bɔɪ/",    "audioFile": "vowel_oy.mp3",    "tip": "由 /ɔ/ 滑向 /ɪ/，似\"哦伊\"",           "sortOrder": 15,
-    "examples": [{ "word": "toy", "ipa": "/tɔɪ/" }, { "word": "voice", "ipa": "/vɔɪs/" }] },
-  { "symbol": "aʊ", "kind": "diphthong",   "label": "合口双元音", "word": "now",   "wordIpa": "/naʊ/",    "audioFile": "vowel_au.mp3",    "tip": "由 /a/ 滑向 /ʊ/，似\"傲\"",             "sortOrder": 16,
-    "examples": [{ "word": "house", "ipa": "/haʊs/" }, { "word": "cow", "ipa": "/kaʊ/" }] },
-  { "symbol": "əʊ", "kind": "diphthong",   "label": "合口双元音", "word": "go",    "wordIpa": "/ɡəʊ/",    "audioFile": "vowel_ou.mp3",    "tip": "由 /ə/ 滑向 /ʊ/，似\"欧\"",             "sortOrder": 17,
-    "examples": [{ "word": "nose", "ipa": "/nəʊz/" }, { "word": "boat", "ipa": "/bəʊt/" }] },
-  { "symbol": "ɪə", "kind": "diphthong",   "label": "集中双元音", "word": "here",  "wordIpa": "/hɪə/",    "audioFile": "vowel_ia.mp3",    "tip": "由 /ɪ/ 滑向 /ə/，似\"衣额\"连读",         "sortOrder": 18,
-    "examples": [{ "word": "near", "ipa": "/nɪə/" }, { "word": "idea", "ipa": "/aɪˈdɪə/" }] },
-  { "symbol": "eə", "kind": "diphthong",   "label": "集中双元音", "word": "hair",  "wordIpa": "/heə/",    "audioFile": "vowel_ea.mp3",    "tip": "由 /e/ 滑向 /ə/，似\"诶额\"连读",         "sortOrder": 19,
-    "examples": [{ "word": "care", "ipa": "/keə/" }, { "word": "where", "ipa": "/weə/" }] },
-  { "symbol": "ʊə", "kind": "diphthong",   "label": "集中双元音", "word": "tour",  "wordIpa": "/tʊə/",    "audioFile": "vowel_ua.mp3",    "tip": "由 /ʊ/ 滑向 /ə/，似\"乌额\"连读",         "sortOrder": 20,
-    "examples": [{ "word": "poor", "ipa": "/pʊə/" }, { "word": "sure", "ipa": "/ʃʊə/" }] }
+  {
+    "symbol": "ɪ", "slug": "ih", "kind": "monophthong", "label": "短元音",
+    "word": "sit", "wordIpa": "/sɪt/", "audioFile": "vowel_ih.mp3",
+    "mouthImage": "vowel_ih.svg", "videoFile": "vowel_ih.mp4",
+    "tip": "口微开，短促，似\"衣\"但更松", "sortOrder": 1,
+    "examples": [
+      { "word": "big",    "ipa": "/bɪɡ/",     "zh": "大的",   "note": "字母 i 发 /ɪ/" },
+      { "word": "with",   "ipa": "/wɪð/",     "zh": "和；用", "note": "字母 i 发 /ɪ/" },
+      { "word": "ship",   "ipa": "/ʃɪp/",     "zh": "船",     "note": "与 sheep /ʃiːp/ 对比长短" },
+      { "word": "fish",   "ipa": "/fɪʃ/",     "zh": "鱼",     "note": "字母 i 发 /ɪ/" },
+      { "word": "milk",   "ipa": "/mɪlk/",    "zh": "牛奶",   "note": "字母 i 发 /ɪ/" },
+      { "word": "city",   "ipa": "/ˈsɪti/",   "zh": "城市",   "note": "重读音节字母 i 发 /ɪ/" },
+      { "word": "busy",   "ipa": "/ˈbɪzi/",   "zh": "忙碌的", "note": "特殊拼写：字母 u 发 /ɪ/" },
+      { "word": "women",  "ipa": "/ˈwɪmɪn/",  "zh": "女人们", "note": "特殊拼写：o 与 e 均发 /ɪ/" },
+      { "word": "gym",    "ipa": "/dʒɪm/",    "zh": "健身房", "note": "字母 y 在闭音节发 /ɪ/" }
+    ]
+  },
+  {
+    "symbol": "e", "slug": "e", "kind": "monophthong", "label": "短元音",
+    "word": "bed", "wordIpa": "/bed/", "audioFile": "vowel_e.mp3",
+    "mouthImage": "vowel_e.jpg", "videoFile": "vowel_e.mp4",
+    "tip": "似\"诶\"，口半开，短促", "sortOrder": 2,
+    "examples": [
+      { "word": "ten",    "ipa": "/ten/",     "zh": "十",     "note": "字母 e 发 /e/" },
+      { "word": "met",    "ipa": "/met/",     "zh": "遇见",   "note": "字母 e 发 /e/" },
+      { "word": "pen",    "ipa": "/pen/",     "zh": "钢笔",   "note": "与 pan /pæn/ 区分开口大小" },
+      { "word": "desk",   "ipa": "/desk/",    "zh": "书桌",   "note": "字母 e 发 /e/" },
+      { "word": "red",    "ipa": "/red/",     "zh": "红色",   "note": "字母 e 发 /e/" },
+      { "word": "bread",  "ipa": "/bred/",    "zh": "面包",   "note": "组合 ea 发短音 /e/" },
+      { "word": "head",   "ipa": "/hed/",     "zh": "头",     "note": "组合 ea 发短音 /e/" },
+      { "word": "friend", "ipa": "/frend/",   "zh": "朋友",   "note": "特殊拼写：组合 ie 发 /e/" },
+      { "word": "many",   "ipa": "/ˈmeni/",   "zh": "许多",   "note": "特殊拼写：字母 a 发 /e/" }
+    ]
+  },
+  {
+    "symbol": "æ", "slug": "ae", "kind": "monophthong", "label": "短元音",
+    "word": "cat", "wordIpa": "/kæt/", "audioFile": "vowel_ae.mp3",
+    "mouthImage": "vowel_ae.jpg", "videoFile": "vowel_ae.mp4",
+    "tip": "口张大，舌尖抵下齿，似\"哎\"", "sortOrder": 3,
+    "examples": [
+      { "word": "bag",    "ipa": "/bæɡ/",     "zh": "包",     "note": "字母 a 发 /æ/" },
+      { "word": "hand",   "ipa": "/hænd/",    "zh": "手",     "note": "字母 a 发 /æ/" },
+      { "word": "apple",  "ipa": "/ˈæpl/",    "zh": "苹果",   "note": "词首字母 a 发 /æ/" },
+      { "word": "map",    "ipa": "/mæp/",     "zh": "地图",   "note": "字母 a 发 /æ/" },
+      { "word": "black",  "ipa": "/blæk/",    "zh": "黑色",   "note": "字母 a 发 /æ/" },
+      { "word": "hat",    "ipa": "/hæt/",     "zh": "帽子",   "note": "字母 a 发 /æ/" },
+      { "word": "family", "ipa": "/ˈfæməli/", "zh": "家庭",   "note": "重读字母 a 发 /æ/" },
+      { "word": "happy",  "ipa": "/ˈhæpi/",   "zh": "开心的", "note": "字母 a 发 /æ/" },
+      { "word": "bad",    "ipa": "/bæd/",     "zh": "坏的",   "note": "与 bed /bed/ 区分，口张更大" }
+    ]
+  },
+  {
+    "symbol": "ʌ", "slug": "uh", "kind": "monophthong", "label": "短元音",
+    "word": "cup", "wordIpa": "/kʌp/", "audioFile": "vowel_uh.mp3",
+    "mouthImage": "vowel_uh.svg", "videoFile": "vowel_uh.mp4",
+    "tip": "似\"啊\"，口自然半开", "sortOrder": 4,
+    "examples": [
+      { "word": "mum",    "ipa": "/mʌm/",     "zh": "妈妈",   "note": "字母 u 发 /ʌ/" },
+      { "word": "sun",    "ipa": "/sʌn/",     "zh": "太阳",   "note": "字母 u 发 /ʌ/" },
+      { "word": "bus",    "ipa": "/bʌs/",     "zh": "公交车", "note": "字母 u 发 /ʌ/" },
+      { "word": "run",    "ipa": "/rʌn/",     "zh": "跑",     "note": "字母 u 发 /ʌ/" },
+      { "word": "love",   "ipa": "/lʌv/",     "zh": "爱",     "note": "字母 o 常在 m/n/v 前发 /ʌ/" },
+      { "word": "come",   "ipa": "/kʌm/",     "zh": "来",     "note": "字母 o 发 /ʌ/" },
+      { "word": "money",  "ipa": "/ˈmʌni/",   "zh": "钱",     "note": "字母 o 发 /ʌ/" },
+      { "word": "touch",  "ipa": "/tʌtʃ/",    "zh": "触摸",   "note": "组合 ou 发 /ʌ/" },
+      { "word": "blood",  "ipa": "/blʌd/",    "zh": "血液",   "note": "特殊拼写：oo 发 /ʌ/" }
+    ]
+  },
+  {
+    "symbol": "ɒ", "slug": "oh", "kind": "monophthong", "label": "短元音",
+    "word": "dog", "wordIpa": "/dɒɡ/", "audioFile": "vowel_oh.mp3",
+    "mouthImage": "vowel_oh.jpg", "videoFile": "vowel_oh.mp4",
+    "tip": "似\"哦\"，圆唇，短促", "sortOrder": 5,
+    "examples": [
+      { "word": "box",    "ipa": "/bɒks/",    "zh": "盒子",   "note": "字母 o 发 /ɒ/" },
+      { "word": "hot",    "ipa": "/hɒt/",     "zh": "热的",   "note": "字母 o 发 /ɒ/" },
+      { "word": "clock",  "ipa": "/klɒk/",    "zh": "时钟",   "note": "字母 o 发 /ɒ/" },
+      { "word": "shop",   "ipa": "/ʃɒp/",     "zh": "商店",   "note": "字母 o 发 /ɒ/" },
+      { "word": "stop",   "ipa": "/stɒp/",    "zh": "停止",   "note": "字母 o 发 /ɒ/" },
+      { "word": "watch",  "ipa": "/wɒtʃ/",    "zh": "手表",   "note": "w 后的字母 a 常发 /ɒ/" },
+      { "word": "want",   "ipa": "/wɒnt/",    "zh": "想要",   "note": "w 后的字母 a 发 /ɒ/" },
+      { "word": "wash",   "ipa": "/wɒʃ/",     "zh": "洗",     "note": "w 后的字母 a 发 /ɒ/" },
+      { "word": "coffee", "ipa": "/ˈkɒfi/",   "zh": "咖啡",   "note": "英式读 /ɒ/，注意短促" }
+    ]
+  },
+  {
+    "symbol": "iː", "slug": "ee", "kind": "monophthong", "label": "长元音",
+    "word": "see", "wordIpa": "/siː/", "audioFile": "vowel_ee.mp3",
+    "mouthImage": "vowel_ee.svg", "videoFile": "vowel_ee.mp4",
+    "tip": "似\"衣\"，唇形扁平，音长拉长", "sortOrder": 6,
+    "examples": [
+      { "word": "tea",     "ipa": "/tiː/",      "zh": "茶",     "note": "组合 ea 发 /iː/" },
+      { "word": "sleep",   "ipa": "/sliːp/",    "zh": "睡觉",   "note": "组合 ee 发 /iː/" },
+      { "word": "sheep",   "ipa": "/ʃiːp/",     "zh": "绵羊",   "note": "与 ship /ʃɪp/ 对比长短" },
+      { "word": "eat",     "ipa": "/iːt/",      "zh": "吃",     "note": "组合 ea 发 /iː/" },
+      { "word": "green",   "ipa": "/ɡriːn/",    "zh": "绿色",   "note": "组合 ee 发 /iː/" },
+      { "word": "key",     "ipa": "/kiː/",      "zh": "钥匙",   "note": "组合 ey 发 /iː/" },
+      { "word": "piece",   "ipa": "/piːs/",     "zh": "片；块", "note": "组合 ie 发 /iː/" },
+      { "word": "me",      "ipa": "/miː/",      "zh": "我",     "note": "开音节字母 e 发 /iː/" },
+      { "word": "machine", "ipa": "/məˈʃiːn/",  "zh": "机器",   "note": "法语借词中 i 发 /iː/" }
+    ]
+  },
+  {
+    "symbol": "ɜː", "slug": "er", "kind": "monophthong", "label": "长元音",
+    "word": "bird", "wordIpa": "/bɜːd/", "audioFile": "vowel_er.mp3",
+    "mouthImage": "vowel_er.jpg", "videoFile": "vowel_er.mp4",
+    "tip": "似\"额\"，舌位居中", "sortOrder": 7,
+    "examples": [
+      { "word": "her",    "ipa": "/hɜː/",     "zh": "她",     "note": "组合 er 发 /ɜː/" },
+      { "word": "work",   "ipa": "/wɜːk/",    "zh": "工作",   "note": "w 后的 or 常发 /ɜː/" },
+      { "word": "girl",   "ipa": "/ɡɜːl/",    "zh": "女孩",   "note": "组合 ir 发 /ɜː/" },
+      { "word": "turn",   "ipa": "/tɜːn/",    "zh": "转动",   "note": "组合 ur 发 /ɜː/" },
+      { "word": "word",   "ipa": "/wɜːd/",    "zh": "单词",   "note": "w 后的 or 发 /ɜː/" },
+      { "word": "learn",  "ipa": "/lɜːn/",    "zh": "学习",   "note": "组合 ear 发 /ɜː/" },
+      { "word": "nurse",  "ipa": "/nɜːs/",    "zh": "护士",   "note": "组合 ur 发 /ɜː/" },
+      { "word": "first",  "ipa": "/fɜːst/",   "zh": "第一",   "note": "组合 ir 发 /ɜː/" },
+      { "word": "early",  "ipa": "/ˈɜːli/",   "zh": "早的",   "note": "组合 ear 发 /ɜː/" }
+    ]
+  },
+  {
+    "symbol": "ɑː", "slug": "ah", "kind": "monophthong", "label": "长元音",
+    "word": "car", "wordIpa": "/kɑː/", "audioFile": "vowel_ah.mp3",
+    "mouthImage": "vowel_ah.jpg", "videoFile": "vowel_ah.mp4",
+    "tip": "似\"啊\"，口大张，长音", "sortOrder": 8,
+    "examples": [
+      { "word": "class",  "ipa": "/klɑːs/",   "zh": "班级",   "note": "英式：a 在 ss 前常发 /ɑː/" },
+      { "word": "heart",  "ipa": "/hɑːt/",    "zh": "心脏",   "note": "特殊拼写：ear 发 /ɑː/" },
+      { "word": "star",   "ipa": "/stɑː/",    "zh": "星星",   "note": "组合 ar 发 /ɑː/" },
+      { "word": "park",   "ipa": "/pɑːk/",    "zh": "公园",   "note": "组合 ar 发 /ɑː/" },
+      { "word": "fast",   "ipa": "/fɑːst/",   "zh": "快的",   "note": "英式：a 在 st 前发 /ɑː/" },
+      { "word": "glass",  "ipa": "/ɡlɑːs/",   "zh": "玻璃杯", "note": "英式：a 发长音 /ɑː/" },
+      { "word": "bath",   "ipa": "/bɑːθ/",    "zh": "洗澡",   "note": "英式：a 在 th 前发 /ɑː/" },
+      { "word": "half",   "ipa": "/hɑːf/",    "zh": "一半",   "note": "l 不发音，a 发 /ɑː/" },
+      { "word": "laugh",  "ipa": "/lɑːf/",    "zh": "笑",     "note": "组合 au 在 gh 前发 /ɑː/" }
+    ]
+  },
+  {
+    "symbol": "ɔː", "slug": "aw", "kind": "monophthong", "label": "长元音",
+    "word": "door", "wordIpa": "/dɔː/", "audioFile": "vowel_aw.mp3",
+    "mouthImage": "vowel_aw.svg", "videoFile": "vowel_aw.mp4",
+    "tip": "似\"哦\"，圆唇，长音", "sortOrder": 9,
+    "examples": [
+      { "word": "for",    "ipa": "/fɔː/",     "zh": "为了",   "note": "组合 or 发 /ɔː/" },
+      { "word": "ball",   "ipa": "/bɔːl/",    "zh": "球",     "note": "a 在 ll 前发 /ɔː/" },
+      { "word": "short",  "ipa": "/ʃɔːt/",    "zh": "短的",   "note": "组合 or 发 /ɔː/" },
+      { "word": "walk",   "ipa": "/wɔːk/",    "zh": "走路",   "note": "l 不发音，al 发 /ɔː/" },
+      { "word": "talk",   "ipa": "/tɔːk/",    "zh": "说话",   "note": "l 不发音，al 发 /ɔː/" },
+      { "word": "saw",    "ipa": "/sɔː/",     "zh": "看见",   "note": "组合 aw 发 /ɔː/" },
+      { "word": "autumn", "ipa": "/ˈɔːtəm/",  "zh": "秋天",   "note": "组合 au 发 /ɔː/" },
+      { "word": "more",   "ipa": "/mɔː/",     "zh": "更多",   "note": "组合 ore 发 /ɔː/" },
+      { "word": "water",  "ipa": "/ˈwɔːtə/",  "zh": "水",     "note": "w 后的 a 发长音 /ɔː/" }
+    ]
+  },
+  {
+    "symbol": "uː", "slug": "oo", "kind": "monophthong", "label": "长元音",
+    "word": "blue", "wordIpa": "/bluː/", "audioFile": "vowel_oo.mp3",
+    "mouthImage": "vowel_oo.jpg", "videoFile": "vowel_oo.mp4",
+    "tip": "似\"乌\"，双唇收圆前突", "sortOrder": 10,
+    "examples": [
+      { "word": "too",    "ipa": "/tuː/",     "zh": "也；太", "note": "组合 oo 发长音 /uː/" },
+      { "word": "moon",   "ipa": "/muːn/",    "zh": "月亮",   "note": "组合 oo 发 /uː/" },
+      { "word": "food",   "ipa": "/fuːd/",    "zh": "食物",   "note": "组合 oo 发 /uː/" },
+      { "word": "room",   "ipa": "/ruːm/",    "zh": "房间",   "note": "组合 oo 发 /uː/" },
+      { "word": "school", "ipa": "/skuːl/",   "zh": "学校",   "note": "组合 oo 发 /uː/" },
+      { "word": "soup",   "ipa": "/suːp/",    "zh": "汤",     "note": "组合 ou 发 /uː/" },
+      { "word": "shoe",   "ipa": "/ʃuː/",     "zh": "鞋子",   "note": "特殊拼写：oe 发 /uː/" },
+      { "word": "fruit",  "ipa": "/fruːt/",   "zh": "水果",   "note": "组合 ui 发 /uː/" },
+      { "word": "rule",   "ipa": "/ruːl/",    "zh": "规则",   "note": "开音节 u 在 r 后发 /uː/" }
+    ]
+  },
+  {
+    "symbol": "ʊ", "slug": "u", "kind": "monophthong", "label": "其他单元音",
+    "word": "put", "wordIpa": "/pʊt/", "audioFile": "vowel_u.mp3",
+    "mouthImage": "vowel_u.svg", "videoFile": "vowel_u.mp4",
+    "tip": "似\"乌\"但更松，短促", "sortOrder": 11,
+    "examples": [
+      { "word": "book",   "ipa": "/bʊk/",     "zh": "书",     "note": "oo 在 k 前常发短音 /ʊ/" },
+      { "word": "wood",   "ipa": "/wʊd/",     "zh": "木头",   "note": "组合 oo 发短音 /ʊ/" },
+      { "word": "look",   "ipa": "/lʊk/",     "zh": "看",     "note": "oo 在 k 前发 /ʊ/" },
+      { "word": "good",   "ipa": "/ɡʊd/",     "zh": "好的",   "note": "组合 oo 发 /ʊ/" },
+      { "word": "foot",   "ipa": "/fʊt/",     "zh": "脚",     "note": "组合 oo 发 /ʊ/" },
+      { "word": "cook",   "ipa": "/kʊk/",     "zh": "做饭",   "note": "oo 在 k 前发 /ʊ/" },
+      { "word": "push",   "ipa": "/pʊʃ/",     "zh": "推",     "note": "字母 u 发 /ʊ/" },
+      { "word": "sugar",  "ipa": "/ˈʃʊɡə/",   "zh": "糖",     "note": "字母 u 发 /ʊ/" },
+      { "word": "could",  "ipa": "/kʊd/",     "zh": "可以",   "note": "组合 oul 中 l 不发音" }
+    ]
+  },
+  {
+    "symbol": "ə", "slug": "schwa", "kind": "monophthong", "label": "其他单元音",
+    "word": "about", "wordIpa": "/əˈbaʊt/", "audioFile": "vowel_schwa.mp3",
+    "mouthImage": "vowel_schwa.jpg", "videoFile": "vowel_schwa.mp4",
+    "tip": "轻读央元音（schwa），最常见", "sortOrder": 12,
+    "examples": [
+      { "word": "teacher", "ipa": "/ˈtiːtʃə/",  "zh": "老师",   "note": "词尾非重读 er 发 /ə/" },
+      { "word": "paper",   "ipa": "/ˈpeɪpə/",   "zh": "纸",     "note": "词尾非重读 er 发 /ə/" },
+      { "word": "banana",  "ipa": "/bəˈnɑːnə/", "zh": "香蕉",   "note": "首尾非重读 a 均发 /ə/" },
+      { "word": "again",   "ipa": "/əˈɡen/",    "zh": "再次",   "note": "词首非重读 a 发 /ə/" },
+      { "word": "doctor",  "ipa": "/ˈdɒktə/",   "zh": "医生",   "note": "词尾非重读 or 发 /ə/" },
+      { "word": "today",   "ipa": "/təˈdeɪ/",   "zh": "今天",   "note": "非重读 o 弱读为 /ə/" },
+      { "word": "open",    "ipa": "/ˈəʊpən/",   "zh": "打开",   "note": "词尾非重读 e 弱读为 /ə/" },
+      { "word": "sofa",    "ipa": "/ˈsəʊfə/",   "zh": "沙发",   "note": "词尾非重读 a 发 /ə/" },
+      { "word": "support", "ipa": "/səˈpɔːt/",  "zh": "支持",   "note": "词首非重读 u 发 /ə/" }
+    ]
+  },
+  {
+    "symbol": "eɪ", "slug": "ay", "kind": "diphthong", "label": "合口双元音",
+    "word": "day", "wordIpa": "/deɪ/", "audioFile": "vowel_ay.mp3",
+    "mouthImage": "vowel_ay.svg", "videoFile": "vowel_ay.mp4",
+    "tip": "由 /e/ 滑向 /ɪ/，似\"诶~\"", "sortOrder": 13,
+    "examples": [
+      { "word": "name",   "ipa": "/neɪm/",    "zh": "名字",   "note": "a-e 结构发 /eɪ/" },
+      { "word": "rain",   "ipa": "/reɪn/",    "zh": "雨",     "note": "组合 ai 发 /eɪ/" },
+      { "word": "make",   "ipa": "/meɪk/",    "zh": "制作",   "note": "a-e 结构发 /eɪ/" },
+      { "word": "cake",   "ipa": "/keɪk/",    "zh": "蛋糕",   "note": "a-e 结构发 /eɪ/" },
+      { "word": "play",   "ipa": "/pleɪ/",    "zh": "玩",     "note": "词尾 ay 发 /eɪ/" },
+      { "word": "wait",   "ipa": "/weɪt/",    "zh": "等待",   "note": "组合 ai 发 /eɪ/" },
+      { "word": "great",  "ipa": "/ɡreɪt/",   "zh": "很棒的", "note": "特殊拼写：ea 发 /eɪ/" },
+      { "word": "break",  "ipa": "/breɪk/",   "zh": "打破",   "note": "特殊拼写：ea 发 /eɪ/" },
+      { "word": "eight",  "ipa": "/eɪt/",     "zh": "八",     "note": "组合 eigh 发 /eɪ/" }
+    ]
+  },
+  {
+    "symbol": "aɪ", "slug": "ai", "kind": "diphthong", "label": "合口双元音",
+    "word": "time", "wordIpa": "/taɪm/", "audioFile": "vowel_ai.mp3",
+    "mouthImage": "vowel_ai.svg", "videoFile": "vowel_ai.mp4",
+    "tip": "由 /a/ 滑向 /ɪ/，似\"爱\"", "sortOrder": 14,
+    "examples": [
+      { "word": "my",     "ipa": "/maɪ/",     "zh": "我的",   "note": "词尾 y 发 /aɪ/" },
+      { "word": "light",  "ipa": "/laɪt/",    "zh": "光线",   "note": "组合 igh 发 /aɪ/" },
+      { "word": "bike",   "ipa": "/baɪk/",    "zh": "自行车", "note": "i-e 结构发 /aɪ/" },
+      { "word": "five",   "ipa": "/faɪv/",    "zh": "五",     "note": "i-e 结构发 /aɪ/" },
+      { "word": "sky",    "ipa": "/skaɪ/",    "zh": "天空",   "note": "单音节词尾 y 发 /aɪ/" },
+      { "word": "night",  "ipa": "/naɪt/",    "zh": "夜晚",   "note": "组合 igh 发 /aɪ/" },
+      { "word": "fly",    "ipa": "/flaɪ/",    "zh": "飞",     "note": "词尾 y 发 /aɪ/" },
+      { "word": "buy",    "ipa": "/baɪ/",     "zh": "买",     "note": "特殊拼写：uy 发 /aɪ/" },
+      { "word": "eye",    "ipa": "/aɪ/",      "zh": "眼睛",   "note": "特殊拼写：eye 发 /aɪ/" }
+    ]
+  },
+  {
+    "symbol": "ɔɪ", "slug": "oy", "kind": "diphthong", "label": "合口双元音",
+    "word": "boy", "wordIpa": "/bɔɪ/", "audioFile": "vowel_oy.mp3",
+    "mouthImage": "vowel_oy.svg", "videoFile": "vowel_oy.mp4",
+    "tip": "由 /ɔ/ 滑向 /ɪ/，似\"哦伊\"", "sortOrder": 15,
+    "examples": [
+      { "word": "toy",    "ipa": "/tɔɪ/",     "zh": "玩具",   "note": "词尾 oy 发 /ɔɪ/" },
+      { "word": "voice",  "ipa": "/vɔɪs/",    "zh": "嗓音",   "note": "组合 oi 发 /ɔɪ/" },
+      { "word": "coin",   "ipa": "/kɔɪn/",    "zh": "硬币",   "note": "组合 oi 发 /ɔɪ/" },
+      { "word": "oil",    "ipa": "/ɔɪl/",     "zh": "油",     "note": "词首 oi 发 /ɔɪ/" },
+      { "word": "joy",    "ipa": "/dʒɔɪ/",    "zh": "喜悦",   "note": "词尾 oy 发 /ɔɪ/" },
+      { "word": "noise",  "ipa": "/nɔɪz/",    "zh": "噪音",   "note": "组合 oi 发 /ɔɪ/" },
+      { "word": "enjoy",  "ipa": "/ɪnˈdʒɔɪ/", "zh": "享受",   "note": "重读词尾 oy 发 /ɔɪ/" },
+      { "word": "point",  "ipa": "/pɔɪnt/",   "zh": "点；指出", "note": "组合 oi 发 /ɔɪ/" },
+      { "word": "choice", "ipa": "/tʃɔɪs/",   "zh": "选择",   "note": "组合 oi 发 /ɔɪ/" }
+    ]
+  },
+  {
+    "symbol": "aʊ", "slug": "au", "kind": "diphthong", "label": "合口双元音",
+    "word": "now", "wordIpa": "/naʊ/", "audioFile": "vowel_au.mp3",
+    "mouthImage": "vowel_au.svg", "videoFile": "vowel_au.mp4",
+    "tip": "由 /a/ 滑向 /ʊ/，似\"傲\"", "sortOrder": 16,
+    "examples": [
+      { "word": "house",  "ipa": "/haʊs/",    "zh": "房子",   "note": "组合 ou 发 /aʊ/" },
+      { "word": "cow",    "ipa": "/kaʊ/",     "zh": "奶牛",   "note": "组合 ow 发 /aʊ/" },
+      { "word": "out",    "ipa": "/aʊt/",     "zh": "出去",   "note": "组合 ou 发 /aʊ/" },
+      { "word": "mouth",  "ipa": "/maʊθ/",    "zh": "嘴",     "note": "组合 ou 发 /aʊ/" },
+      { "word": "cloud",  "ipa": "/klaʊd/",   "zh": "云",     "note": "组合 ou 发 /aʊ/" },
+      { "word": "brown",  "ipa": "/braʊn/",   "zh": "棕色",   "note": "组合 ow 发 /aʊ/" },
+      { "word": "down",   "ipa": "/daʊn/",    "zh": "向下",   "note": "组合 ow 发 /aʊ/" },
+      { "word": "sound",  "ipa": "/saʊnd/",   "zh": "声音",   "note": "组合 ou 发 /aʊ/" },
+      { "word": "flower", "ipa": "/ˈflaʊə/",  "zh": "花",     "note": "组合 ow 发 /aʊ/" }
+    ]
+  },
+  {
+    "symbol": "əʊ", "slug": "ou", "kind": "diphthong", "label": "合口双元音",
+    "word": "go", "wordIpa": "/ɡəʊ/", "audioFile": "vowel_ou.mp3",
+    "mouthImage": "vowel_ou.svg", "videoFile": "vowel_ou.mp4",
+    "tip": "由 /ə/ 滑向 /ʊ/，似\"欧\"", "sortOrder": 17,
+    "examples": [
+      { "word": "nose",   "ipa": "/nəʊz/",    "zh": "鼻子",   "note": "o-e 结构发 /əʊ/" },
+      { "word": "boat",   "ipa": "/bəʊt/",    "zh": "小船",   "note": "组合 oa 发 /əʊ/" },
+      { "word": "home",   "ipa": "/həʊm/",    "zh": "家",     "note": "o-e 结构发 /əʊ/" },
+      { "word": "coat",   "ipa": "/kəʊt/",    "zh": "外套",   "note": "组合 oa 发 /əʊ/" },
+      { "word": "road",   "ipa": "/rəʊd/",    "zh": "道路",   "note": "组合 oa 发 /əʊ/" },
+      { "word": "snow",   "ipa": "/snəʊ/",    "zh": "雪",     "note": "词尾 ow 发 /əʊ/" },
+      { "word": "window", "ipa": "/ˈwɪndəʊ/", "zh": "窗户",   "note": "词尾 ow 发 /əʊ/" },
+      { "word": "old",    "ipa": "/əʊld/",    "zh": "老的",   "note": "o 在 ld 前发 /əʊ/" },
+      { "word": "open",   "ipa": "/ˈəʊpən/",  "zh": "打开",   "note": "开音节 o 发 /əʊ/" }
+    ]
+  },
+  {
+    "symbol": "ɪə", "slug": "ia", "kind": "diphthong", "label": "集中双元音",
+    "word": "here", "wordIpa": "/hɪə/", "audioFile": "vowel_ia.mp3",
+    "mouthImage": "vowel_ia.svg", "videoFile": "vowel_ia.mp4",
+    "tip": "由 /ɪ/ 滑向 /ə/，似\"衣额\"连读", "sortOrder": 18,
+    "examples": [
+      { "word": "near",   "ipa": "/nɪə/",     "zh": "靠近",   "note": "组合 ear 发 /ɪə/" },
+      { "word": "idea",   "ipa": "/aɪˈdɪə/",  "zh": "想法",   "note": "词尾 ea 发 /ɪə/" },
+      { "word": "ear",    "ipa": "/ɪə/",      "zh": "耳朵",   "note": "组合 ear 发 /ɪə/" },
+      { "word": "hear",   "ipa": "/hɪə/",     "zh": "听见",   "note": "与 here 同音" },
+      { "word": "year",   "ipa": "/jɪə/",     "zh": "年",     "note": "组合 ear 发 /ɪə/" },
+      { "word": "dear",   "ipa": "/dɪə/",     "zh": "亲爱的", "note": "组合 ear 发 /ɪə/" },
+      { "word": "clear",  "ipa": "/klɪə/",    "zh": "清晰的", "note": "组合 ear 发 /ɪə/" },
+      { "word": "deer",   "ipa": "/dɪə/",     "zh": "鹿",     "note": "组合 eer 发 /ɪə/" },
+      { "word": "beer",   "ipa": "/bɪə/",     "zh": "啤酒",   "note": "组合 eer 发 /ɪə/" }
+    ]
+  },
+  {
+    "symbol": "eə", "slug": "ea", "kind": "diphthong", "label": "集中双元音",
+    "word": "hair", "wordIpa": "/heə/", "audioFile": "vowel_ea.mp3",
+    "mouthImage": "vowel_ea.svg", "videoFile": "vowel_ea.mp4",
+    "tip": "由 /e/ 滑向 /ə/，似\"诶额\"连读", "sortOrder": 19,
+    "examples": [
+      { "word": "care",   "ipa": "/keə/",     "zh": "关心",   "note": "组合 are 发 /eə/" },
+      { "word": "where",  "ipa": "/weə/",     "zh": "哪里",   "note": "组合 ere 发 /eə/" },
+      { "word": "chair",  "ipa": "/tʃeə/",    "zh": "椅子",   "note": "组合 air 发 /eə/" },
+      { "word": "pair",   "ipa": "/peə/",     "zh": "一双",   "note": "组合 air 发 /eə/" },
+      { "word": "bear",   "ipa": "/beə/",     "zh": "熊",     "note": "特殊拼写：ear 发 /eə/" },
+      { "word": "wear",   "ipa": "/weə/",     "zh": "穿戴",   "note": "与 where 同音" },
+      { "word": "share",  "ipa": "/ʃeə/",     "zh": "分享",   "note": "组合 are 发 /eə/" },
+      { "word": "there",  "ipa": "/ðeə/",     "zh": "那里",   "note": "组合 ere 发 /eə/" },
+      { "word": "pear",   "ipa": "/peə/",     "zh": "梨",     "note": "与 pair 同音" }
+    ]
+  },
+  {
+    "symbol": "ʊə", "slug": "ua", "kind": "diphthong", "label": "集中双元音",
+    "word": "tour", "wordIpa": "/tʊə/", "audioFile": "vowel_ua.mp3",
+    "mouthImage": "vowel_ua.svg", "videoFile": "vowel_ua.mp4",
+    "tip": "由 /ʊ/ 滑向 /ə/，似\"乌额\"连读", "sortOrder": 20,
+    "examples": [
+      { "word": "poor",    "ipa": "/pʊə/",       "zh": "贫穷的", "note": "组合 oor 发 /ʊə/" },
+      { "word": "sure",    "ipa": "/ʃʊə/",       "zh": "确定",   "note": "组合 ure 发 /ʊə/" },
+      { "word": "pure",    "ipa": "/pjʊə/",      "zh": "纯洁的", "note": "组合 ure 发 /ʊə/" },
+      { "word": "cure",    "ipa": "/kjʊə/",      "zh": "治愈",   "note": "组合 ure 发 /ʊə/" },
+      { "word": "tourist", "ipa": "/ˈtʊərɪst/",  "zh": "游客",   "note": "组合 our 发 /ʊə/" },
+      { "word": "ensure",  "ipa": "/ɪnˈʃʊə/",    "zh": "确保",   "note": "组合 ure 发 /ʊə/" },
+      { "word": "mature",  "ipa": "/məˈtʃʊə/",   "zh": "成熟的", "note": "组合 ure 发 /ʊə/" },
+      { "word": "cruel",   "ipa": "/krʊəl/",     "zh": "残忍的", "note": "ue 弱滑成 /ʊə/" },
+      { "word": "fuel",    "ipa": "/fjʊəl/",     "zh": "燃料",   "note": "ue 读作 /ʊə/" }
+    ]
+  }
 ]

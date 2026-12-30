@@ -24,6 +24,10 @@ public class Consonant {
     @Column(nullable = false, unique = true, length = 8)
     private String symbol;
 
+    /** URL 友好别名（ASCII），如 p、th、dh、ch、ng */
+    @Column(unique = true, length = 32)
+    private String slug;
+
     /** plosive / fricative / affricate / nasal / lateral / approximant */
     @Column(length = 16)
     private String kind;
@@ -42,6 +46,14 @@ public class Consonant {
     /** 音频文件名；暂时没有音频，留空则前端不显示播放按钮 */
     @Column(name = "audio_file", length = 64)
     private String audioFile;
+
+    /** 口型/舌位示意图文件名，位于 frontend public/mouth/ 下 */
+    @Column(name = "mouth_image", length = 64)
+    private String mouthImage;
+
+    /** 口型发音视频文件名，位于 frontend public/video/ 下 */
+    @Column(name = "video_file", length = 64)
+    private String videoFile;
 
     /** 发音要点 */
     @Column(length = 200)
@@ -63,12 +75,25 @@ public class Consonant {
     }
 
     /** 种子数据按符号增量更新，已有辅音也能补上新字段 */
-    public void update(String kind, String label, String word, String wordIpa, String audioFile, String tip, int sortOrder) {
+    public void update(
+            String slug,
+            String kind,
+            String label,
+            String word,
+            String wordIpa,
+            String audioFile,
+            String mouthImage,
+            String videoFile,
+            String tip,
+            int sortOrder) {
+        this.slug = slug;
         this.kind = kind;
         this.label = label;
         this.word = word;
         this.wordIpa = wordIpa;
         this.audioFile = audioFile;
+        this.mouthImage = mouthImage;
+        this.videoFile = videoFile;
         this.tip = tip;
         this.sortOrder = sortOrder;
     }
@@ -90,6 +115,10 @@ public class Consonant {
         return symbol;
     }
 
+    public String getSlug() {
+        return slug;
+    }
+
     public String getKind() {
         return kind;
     }
@@ -108,6 +137,14 @@ public class Consonant {
 
     public String getAudioFile() {
         return audioFile;
+    }
+
+    public String getMouthImage() {
+        return mouthImage;
+    }
+
+    public String getVideoFile() {
+        return videoFile;
     }
 
     public String getTip() {

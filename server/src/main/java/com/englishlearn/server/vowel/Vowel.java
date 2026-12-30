@@ -24,6 +24,10 @@ public class Vowel {
     @Column(nullable = false, unique = true, length = 8)
     private String symbol;
 
+    /** URL 友好别名（ASCII），如 ih、ee、schwa */
+    @Column(unique = true, length = 32)
+    private String slug;
+
     /** monophthong（单元音）/ diphthong（双元音） */
     @Column(length = 16)
     private String kind;
@@ -40,6 +44,14 @@ public class Vowel {
 
     @Column(name = "audio_file", length = 64)
     private String audioFile;
+
+    /** 口型/舌位示意图文件名，位于 frontend public/mouth/ 下 */
+    @Column(name = "mouth_image", length = 64)
+    private String mouthImage;
+
+    /** 口型发音视频文件名，位于 frontend public/video/ 下 */
+    @Column(name = "video_file", length = 64)
+    private String videoFile;
 
     /** 发音要点 */
     @Column(length = 200)
@@ -61,13 +73,26 @@ public class Vowel {
     }
 
     /** 种子数据按符号增量更新，已有元音也能补上新字段 */
-    public void update(String kind, String label, String word, String wordIpa, String tip, String audioFile, int sortOrder) {
+    public void update(
+            String slug,
+            String kind,
+            String label,
+            String word,
+            String wordIpa,
+            String tip,
+            String audioFile,
+            String mouthImage,
+            String videoFile,
+            int sortOrder) {
+        this.slug = slug;
         this.kind = kind;
         this.label = label;
         this.word = word;
         this.wordIpa = wordIpa;
         this.tip = tip;
         this.audioFile = audioFile;
+        this.mouthImage = mouthImage;
+        this.videoFile = videoFile;
         this.sortOrder = sortOrder;
     }
 
@@ -88,6 +113,10 @@ public class Vowel {
         return symbol;
     }
 
+    public String getSlug() {
+        return slug;
+    }
+
     public String getKind() {
         return kind;
     }
@@ -106,6 +135,14 @@ public class Vowel {
 
     public String getAudioFile() {
         return audioFile;
+    }
+
+    public String getMouthImage() {
+        return mouthImage;
+    }
+
+    public String getVideoFile() {
+        return videoFile;
     }
 
     public String getTip() {

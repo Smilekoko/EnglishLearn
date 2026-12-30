@@ -9,4 +9,6 @@ public interface VowelRepository extends JpaRepository<Vowel, Long> {
     List<Vowel> findAllByOrderBySortOrderAsc();
 
     Optional<Vowel> findBySymbol(String symbol);
+
+    Optional<Vowel> findBySlug(String slug);
 }

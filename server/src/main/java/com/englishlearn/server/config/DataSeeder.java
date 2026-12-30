@@ -77,15 +77,18 @@ public class DataSeeder implements CommandLineRunner {
         for (VowelSeed seed : seeds) {
             Vowel vowel = vowels.findBySymbol(seed.symbol()).orElseGet(() -> new Vowel(seed.symbol()));
             vowel.update(
+                    seed.slug(),
                     seed.kind(),
                     seed.label(),
                     seed.word(),
                     seed.wordIpa(),
                     seed.tip(),
                     seed.audioFile(),
+                    seed.mouthImage(),
+                    seed.videoFile(),
                     seed.sortOrder());
             vowel.replaceExamples(seed.examples().stream()
-                    .map(example -> new VowelExample(example.word(), example.ipa()))
+                    .map(example -> new VowelExample(example.word(), example.ipa(), example.zh(), example.note()))
                     .toList());
             vowels.save(vowel);
         }
@@ -101,15 +104,18 @@ public class DataSeeder implements CommandLineRunner {
                     .findBySymbol(seed.symbol())
                     .orElseGet(() -> new Consonant(seed.symbol()));
             consonant.update(
+                    seed.slug(),
                     seed.kind(),
                     seed.label(),
                     seed.word(),
                     seed.wordIpa(),
                     seed.audioFile(),
+                    seed.mouthImage(),
+                    seed.videoFile(),
                     seed.tip(),
                     seed.sortOrder());
             consonant.replaceExamples(seed.examples().stream()
-                    .map(example -> new ConsonantExample(example.word(), example.ipa()))
+                    .map(example -> new ConsonantExample(example.word(), example.ipa(), example.zh(), example.note()))
                     .toList());
             consonants.save(consonant);
         }
@@ -208,31 +214,37 @@ public class DataSeeder implements CommandLineRunner {
         return mapper.readValue(new ClassPathResource(resource).getInputStream(), type);
     }
 
-    private record VowelWordSeed(String word, String ipa) {
+    private record VowelWordSeed(String word, String ipa, String zh, String note) {
     }
 
     private record VowelSeed(
             String symbol,
+            String slug,
             String kind,
             String label,
             String word,
             String wordIpa,
             String audioFile,
+            String mouthImage,
+            String videoFile,
             String tip,
             int sortOrder,
             List<VowelWordSeed> examples) {
     }
 
-    private record ConsonantWordSeed(String word, String ipa) {
+    private record ConsonantWordSeed(String word, String ipa, String zh, String note) {
     }
 
     private record ConsonantSeed(
             String symbol,
+            String slug,
             String kind,
             String label,
             String word,
             String wordIpa,
             String audioFile,
+            String mouthImage,
+            String videoFile,
             String tip,
             int sortOrder,
             List<ConsonantWordSeed> examples) {

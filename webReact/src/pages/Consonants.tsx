@@ -15,8 +15,12 @@ const KIND_ORDER: ConsonantKind[] = [
 ]
 
 function ConsonantCard({ consonant }: { consonant: Consonant }) {
+  const detailPath = `/phonetics/consonants/${consonant.slug}`
+  const previewExamples = consonant.examples.slice(0, 2)
+  const extraCount = Math.max(0, consonant.examples.length - previewExamples.length)
+
   return (
-    <article className={styles.card}>
+    <Link to={detailPath} className={styles.card}>
       <div className={styles.cardHead}>
         <span className={styles.symbol}>/{consonant.symbol}/</span>
         <span className={styles.badge}>{consonant.label}</span>
@@ -29,9 +33,9 @@ function ConsonantCard({ consonant }: { consonant: Consonant }) {
 
       {consonant.tip && <p className={styles.tip}>{consonant.tip}</p>}
 
-      {consonant.examples.length > 0 && (
+      {previewExamples.length > 0 && (
         <p className={styles.moreWords}>
-          {consonant.examples.map((example) => (
+          {previewExamples.map((example) => (
             <span key={example.word} className={styles.moreWord}>
               {example.word}
               {example.ipa && <span className={styles.moreIpa}>{example.ipa}</span>}
@@ -39,7 +43,11 @@ function ConsonantCard({ consonant }: { consonant: Consonant }) {
           ))}
         </p>
       )}
-    </article>
+
+      <span className={styles.detailAction}>
+        {extraCount > 0 ? `查看口型与全部 ${consonant.examples.length + 1} 词 →` : '查看口型与详情 →'}
+      </span>
+    </Link>
   )
 }
 

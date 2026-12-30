@@ -89,10 +89,16 @@ function VowelCard({
   isPlaying: boolean
   onPlay: (vowel: Vowel) => void
 }) {
+  const detailPath = `/phonetics/vowels/${vowel.slug}`
+  const previewExamples = vowel.examples.slice(0, 2)
+  const extraCount = Math.max(0, vowel.examples.length - previewExamples.length)
+
   return (
     <article className={styles.card}>
       <div className={styles.cardHead}>
-        <span className={styles.symbol}>/{vowel.symbol}/</span>
+        <Link to={detailPath} className={styles.symbolLink}>
+          <span className={styles.symbol}>/{vowel.symbol}/</span>
+        </Link>
         <button
           type="button"
           className={isPlaying ? `${styles.play} ${styles.playing}` : styles.play}
@@ -105,23 +111,29 @@ function VowelCard({
         <span className={styles.badge}>{vowel.label}</span>
       </div>
 
-      <p className={styles.primaryWord}>
-        {vowel.word}
-        {vowel.wordIpa && <span className={styles.ipa}>{vowel.wordIpa}</span>}
-      </p>
-
-      {vowel.tip && <p className={styles.tip}>{vowel.tip}</p>}
-
-      {vowel.examples.length > 0 && (
-        <p className={styles.moreWords}>
-          {vowel.examples.map((example) => (
-            <span key={example.word} className={styles.moreWord}>
-              {example.word}
-              {example.ipa && <span className={styles.moreIpa}>{example.ipa}</span>}
-            </span>
-          ))}
+      <Link to={detailPath} className={styles.cardBody}>
+        <p className={styles.primaryWord}>
+          {vowel.word}
+          {vowel.wordIpa && <span className={styles.ipa}>{vowel.wordIpa}</span>}
         </p>
-      )}
+
+        {vowel.tip && <p className={styles.tip}>{vowel.tip}</p>}
+
+        {previewExamples.length > 0 && (
+          <p className={styles.moreWords}>
+            {previewExamples.map((example) => (
+              <span key={example.word} className={styles.moreWord}>
+                {example.word}
+                {example.ipa && <span className={styles.moreIpa}>{example.ipa}</span>}
+              </span>
+            ))}
+          </p>
+        )}
+
+        <span className={styles.detailAction}>
+          {extraCount > 0 ? `查看口型与全部 ${vowel.examples.length + 1} 词 →` : '查看口型与详情 →'}
+        </span>
+      </Link>
     </article>
   )
 }
