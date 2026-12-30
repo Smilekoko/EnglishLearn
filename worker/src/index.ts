@@ -3,7 +3,7 @@ import { getCookie } from 'hono/cookie'
 import { allowedOrigins, type AppContext } from './env.ts'
 import { ApiHttpError } from './lib/http.ts'
 import { adminRoutes } from './routes/admin.ts'
-import { aiRoutes, userExampleRoutes } from './routes/ai.ts'
+import { aiRoutes, userExampleRoutes, userPhoneticWordRoutes } from './routes/ai.ts'
 import {
   authRoutes,
   loadUserFromSessionCookie,
@@ -62,6 +62,7 @@ app.route('/api/admin', adminRoutes)
 app.route('/api/settings', settingsRoutes)
 app.route('/api/ai', aiRoutes)
 app.route('/api/examples', userExampleRoutes)
+app.route('/api/phonetic-words', userPhoneticWordRoutes)
 
 app.notFound((c) => {
   return c.text('接口不存在', 404)

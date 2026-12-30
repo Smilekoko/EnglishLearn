@@ -43,18 +43,30 @@ if (vowels.length > 0) {
     (item) =>
       `(${[
         q(item.symbol),
+        q(item.slug ?? null),
         q(item.kind),
         q(item.label),
         q(item.word),
         q(item.wordIpa ?? null),
         q(item.audioFile ?? null),
+        q(item.mouthImage ?? null),
+        q(item.videoFile ?? null),
         q(item.tip ?? null),
         q(item.sortOrder),
-        q(JSON.stringify((item.examples ?? []).map((e) => ({ word: e.word, ipa: e.ipa ?? null })))),
+        q(
+          JSON.stringify(
+            (item.examples ?? []).map((e) => ({
+              word: e.word,
+              ipa: e.ipa ?? null,
+              zh: e.zh ?? null,
+              note: e.note ?? null,
+            })),
+          ),
+        ),
       ].join(', ')})`,
   )
   stmts.push(
-    `INSERT OR REPLACE INTO vowels (symbol, kind, label, word, word_ipa, audio_file, tip, sort_order, examples_json) VALUES ${rows.join(', ')};`,
+    `INSERT OR REPLACE INTO vowels (symbol, slug, kind, label, word, word_ipa, audio_file, mouth_image, video_file, tip, sort_order, examples_json) VALUES ${rows.join(', ')};`,
   )
 }
 
@@ -65,18 +77,30 @@ if (consonants.length > 0) {
     (item) =>
       `(${[
         q(item.symbol),
+        q(item.slug ?? null),
         q(item.kind),
         q(item.label),
         q(item.word),
         q(item.wordIpa ?? null),
         q(item.audioFile ?? null),
+        q(item.mouthImage ?? null),
+        q(item.videoFile ?? null),
         q(item.tip ?? null),
         q(item.sortOrder),
-        q(JSON.stringify((item.examples ?? []).map((e) => ({ word: e.word, ipa: e.ipa ?? null })))),
+        q(
+          JSON.stringify(
+            (item.examples ?? []).map((e) => ({
+              word: e.word,
+              ipa: e.ipa ?? null,
+              zh: e.zh ?? null,
+              note: e.note ?? null,
+            })),
+          ),
+        ),
       ].join(', ')})`,
   )
   stmts.push(
-    `INSERT OR REPLACE INTO consonants (symbol, kind, label, word, word_ipa, audio_file, tip, sort_order, examples_json) VALUES ${rows.join(', ')};`,
+    `INSERT OR REPLACE INTO consonants (symbol, slug, kind, label, word, word_ipa, audio_file, mouth_image, video_file, tip, sort_order, examples_json) VALUES ${rows.join(', ')};`,
   )
 }
 
